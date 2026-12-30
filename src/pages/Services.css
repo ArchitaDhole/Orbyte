@@ -1,0 +1,307 @@
+
+/* ========================================
+   ORBYTE — SERVICES PAGE
+   Premium, responsive agency styling
+======================================== */
+
+.services-page {
+  background: var(--cream, #fbf7f1);
+}
+
+/* HERO */
+
+.services-page .page-hero {
+  position: relative;
+  padding: clamp(75px, 10vw, 130px) 6%;
+  text-align: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(201, 155, 53, 0.13), transparent 30%),
+    radial-gradient(circle at 85% 80%, rgba(232, 93, 42, 0.10), transparent 32%),
+    #f0e8dc;
+}
+
+.services-page .page-hero .eyebrow {
+  justify-content: center;
+}
+
+.services-page .page-hero h1 {
+  max-width: 900px;
+  margin: 25px auto 0;
+  font-size: clamp(44px, 6.5vw, 82px);
+  line-height: 1.12;
+  letter-spacing: -2px;
+}
+
+.services-page .page-hero h1 span {
+  color: var(--red, #9f201c);
+}
+
+.services-page .page-hero p {
+  max-width: 650px;
+  margin: 25px auto 32px;
+  color: var(--muted, #766c63);
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+/* SERVICES SECTION */
+
+.services-page .services-section {
+  padding: clamp(65px, 8vw, 110px) 6%;
+}
+
+.services-page .service-grid {
+  max-width: 1300px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+/* SERVICE CARD */
+
+.services-page .service-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  min-height: 310px;
+  padding: 35px;
+  overflow: hidden;
+  background: #fffdfa;
+  border: 1px solid rgba(41, 35, 31, 0.08);
+  border-radius: 12px;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.services-page .service-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--red, #9f201c), var(--orange, #e85d2a), var(--gold, #c99b35));
+  transition: width 0.35s ease;
+}
+
+.services-page .service-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(159, 32, 28, 0.17);
+  box-shadow: 0 22px 55px rgba(55, 35, 22, 0.09);
+}
+
+.services-page .service-card:hover::before {
+  width: 100%;
+}
+
+/* ICON */
+
+.services-page .service-icon {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  color: var(--red, #9f201c);
+  background: linear-gradient(135deg, #f8e8df, #f4eee2);
+  border: 1px solid rgba(201, 155, 53, 0.15);
+  border-radius: 13px;
+}
+
+.services-page .service-icon svg {
+  width: 25px;
+  height: 25px;
+  stroke-width: 1.7;
+}
+
+/* NUMBER */
+
+.services-page .service-number {
+  margin-top: 25px;
+  color: var(--gold, #c99b35);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+/* CARD CONTENT */
+
+.services-page .service-card h3 {
+  margin-top: 14px;
+  color: var(--dark, #29231f);
+  font-family: "Playfair Display", serif;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.services-page .service-card p {
+  margin-top: 14px;
+  color: var(--muted, #766c63);
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+/* CARD LINK */
+
+.services-page .service-card > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: auto;
+  padding-top: 25px;
+  color: var(--red, #9f201c);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.25s ease, gap 0.25s ease;
+}
+
+.services-page .service-card > a:hover {
+  color: var(--orange, #e85d2a);
+  gap: 14px;
+}
+
+/* BOTTOM CTA */
+
+.services-page .bottom-cta {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(70px, 9vw, 110px) 6%;
+  text-align: center;
+  background:
+    radial-gradient(circle at 10% 90%, rgba(201, 155, 53, 0.12), transparent 28%),
+    #f0e5d6;
+}
+
+.services-page .bottom-cta .eyebrow {
+  justify-content: center;
+}
+
+.services-page .bottom-cta h2 {
+  max-width: 850px;
+  margin: 22px auto 0;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(38px, 5.5vw, 65px);
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.services-page .bottom-cta h2 span {
+  color: var(--red, #9f201c);
+}
+
+.services-page .bottom-cta p {
+  max-width: 600px;
+  margin: 22px auto 32px;
+  color: var(--muted, #766c63);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* TABLET */
+
+@media (max-width: 1050px) {
+  .services-page .service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .services-page .service-card {
+    min-height: 290px;
+    padding: 30px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  .services-page .page-hero {
+    padding: 75px 6%;
+  }
+
+  .services-page .page-hero h1 {
+    font-size: clamp(39px, 10vw, 53px);
+    letter-spacing: -1.2px;
+  }
+
+  .services-page .page-hero p {
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .services-page .services-section {
+    padding: 55px 5%;
+  }
+
+  .services-page .service-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .services-page .service-card {
+    min-height: auto;
+    padding: 27px;
+    border-radius: 10px;
+  }
+
+  .services-page .service-card h3 {
+    font-size: 22px;
+  }
+
+  .services-page .service-card p {
+    font-size: 13px;
+  }
+
+  .services-page .service-card > a {
+    margin-top: 10px;
+    padding-top: 22px;
+  }
+
+  .services-page .bottom-cta {
+    padding: 70px 6%;
+  }
+
+  .services-page .bottom-cta h2 {
+    font-size: 39px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+  .services-page .page-hero h1 {
+    font-size: 36px;
+  }
+
+  .services-page .service-card {
+    padding: 23px;
+  }
+
+  .services-page .service-card h3 {
+    font-size: 20px;
+  }
+
+  .services-page .bottom-cta h2 {
+    font-size: 34px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .services-page .service-card,
+  .services-page .service-card::before,
+  .services-page .service-card > a {
+    transition: none;
+  }
+
+  .services-page .service-card:hover {
+    transform: none;
+  }
+}

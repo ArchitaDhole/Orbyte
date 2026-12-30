@@ -1,0 +1,242 @@
+
+/* ========================================
+   SHARED LAYOUT
+======================================== */
+
+.page {
+  width: 100%;
+  overflow: hidden;
+}
+
+.section {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 110px 7%;
+}
+
+/* ========================================
+   SHARED TYPOGRAPHY
+======================================== */
+
+h1,
+h2,
+h3 {
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+}
+
+h1 span,
+h2 span {
+  color: var(--red);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--red);
+}
+
+.eyebrow-line {
+  width: 30px;
+  height: 2px;
+  background: var(--orange);
+}
+
+/* ========================================
+   SHARED BUTTONS
+======================================== */
+
+.primary-button,
+.light-button,
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transition: 0.25s ease;
+}
+
+.primary-button {
+  padding: 16px 22px;
+  background: var(--red);
+  color: #fff;
+  border: 1px solid var(--red);
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.primary-button:hover {
+  background: var(--orange);
+  border-color: var(--orange);
+  transform: translateY(-2px);
+}
+
+.text-button {
+  color: var(--red);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.text-button:hover {
+  color: var(--orange);
+  gap: 17px;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.footer {
+  padding: 75px 7% 25px;
+  background: #211c19;
+  color: white;
+}
+
+.footer-top {
+  max-width: 1440px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 55px;
+  padding-bottom: 60px;
+}
+
+.footer .brand-text strong {
+  color: white;
+}
+
+.footer .brand-text small {
+  color: #b8aea4;
+}
+
+.footer-brand > p {
+  max-width: 320px;
+  margin-top: 25px;
+  color: #b8aea4;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.footer-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 25px;
+  color: #e6b45b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 17px;
+}
+
+.footer-column h4 {
+  margin-bottom: 8px;
+  color: #e6b45b;
+  font-family: "Playfair Display", serif;
+  font-size: 19px;
+}
+
+.footer-column a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #b8aea4;
+  font-size: 12px;
+  transition: color 0.2s ease;
+}
+
+.footer-column a:hover,
+.footer-cta:hover {
+  color: white;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.footer-socials a {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #50463f;
+  border-radius: 50%;
+}
+
+.footer-bottom {
+  max-width: 1440px;
+  margin: auto;
+  padding-top: 25px;
+  border-top: 1px solid #403730;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  color: #958a80;
+  font-size: 11px;
+}
+
+/* ========================================
+   RESPONSIVE SHARED STYLES
+======================================== */
+
+@media (max-width: 1100px) {
+  .footer-top {
+    gap: 35px;
+  }
+}
+
+@media (max-width: 850px) {
+  .section {
+    padding: 80px 5%;
+  }
+
+  .footer-top {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding: 65px 5%;
+  }
+
+  .footer {
+    padding: 60px 5% 25px;
+  }
+
+  .footer-top {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 25px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    line-height: 1.7;
+  }
+}
+
+@media (max-width: 360px) {
+  .footer-top {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-brand {
+    grid-column: auto;
+  }
+}
