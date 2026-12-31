@@ -13,6 +13,7 @@ import {
   Globe,
 } from "lucide-react";
 import BeforeAfter from "../components/BeforeAfter";
+import LaunchProcess from "../components/LaunchProcess";
 import "./Home.css";
 
 const services = [
@@ -59,29 +60,6 @@ const projects = [
     slug: "academic-profile",
     type: "Professional Portfolio Concept",
     color: "project-blue",
-  },
-];
-
-const process = [
-  {
-    title: "Talk",
-    text: "We learn about your business, goals, audience, preferences and requirements.",
-  },
-  {
-    title: "Plan",
-    text: "We agree the structure, features, content, timeline and project scope.",
-  },
-  {
-    title: "Design",
-    text: "We create a clear, attractive design that matches your brand.",
-  },
-  {
-    title: "Build",
-    text: "We develop the website, add the features you need and test it across devices.",
-  },
-  {
-    title: "Publish",
-    text: "We finalise the project, connect your domain, go live and hand it over.",
   },
 ];
 
@@ -416,15 +394,7 @@ function Home() {
           </p>
         </div>
 
-        <div className="process-grid">
-          {process.map((item, index) => (
-            <div className="process-card" key={item.title}>
-              <span>0{index + 1}</span>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </div>
-          ))}
-        </div>
+        <LaunchProcess />
       </section>
 
       {/* FINAL CTA */}

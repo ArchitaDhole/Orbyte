@@ -1,6 +1,12 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Palette, Code2, Smartphone, Building2, ShoppingCart, UserRound, PanelsTopLeft, RefreshCw, Globe, Search, Rocket, Wrench } from "lucide-react";
+import ServiceDemo from "../components/ServiceDemos";
 import "./Services.css";
+
+const slug = (title) => title.toLowerCase().replace(/[^a-z]+/g, "-");
+
+const jumpTo = (id) =>
+  document.getElementById(id).scrollIntoView({ behavior: "smooth" });
 
 const services = [
   { icon: <Palette />, title: "Website Design & UI/UX", text: "Modern visual design, intuitive layouts, and user-focused experiences that reflect your brand." },
@@ -32,24 +38,37 @@ function Services() {
 
         <ol className="hero-index">
           {services.map((service) => (
-            <li key={service.title}>{service.title}</li>
+            <li key={service.title}>
+              <button type="button" onClick={() => jumpTo(slug(service.title))}>
+                {service.title}
+              </button>
+            </li>
           ))}
         </ol>
       </section>
 
       <section className="section services-section">
-        <div className="service-grid">
-          {services.map((service, index) => (
-            <article className="service-card" key={service.title}>
-              <div className="service-icon">{service.icon}</div>
-              <span className="service-number">SERVICE {String(index + 1).padStart(2, "0")}</span>
-              <h3>{service.title}</h3>
-              <p>{service.text}</p>
-              <Link to="/contact" aria-label={`Enquire about ${service.title}`}>
-                Discuss this service <ArrowUpRight size={16} />
-              </Link>
-            </article>
-          ))}
+        <p className="services-intro">Each service has a small demo. Click, drag and type to see what it means.</p>
+
+        <div className="service-list">
+          {services.map((service, index) => {
+            return (
+              <article className="service-row" id={slug(service.title)} key={service.title}>
+                <div className="service-about">
+                  <div className="service-icon">{service.icon}</div>
+                  <span className="service-number">SERVICE {String(index + 1).padStart(2, "0")}</span>
+                  <h3>{service.title}</h3>
+                  <p>{service.text}</p>
+                  <Link to="/contact" aria-label={`Enquire about ${service.title}`}>
+                    Discuss this service <ArrowUpRight size={16} />
+                  </Link>
+                </div>
+                <div className="sd-stage">
+                  <ServiceDemo index={index} />
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
 

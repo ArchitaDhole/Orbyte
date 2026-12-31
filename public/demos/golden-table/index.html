@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="../demo.css">
 <style>
 :root{--bg:#12100d;--ink:#efe6d2;--accent:#c9a45c;--on:#12100d;--display:"Cormorant Garamond",serif;--body:Jost,sans-serif;--round:0}
-.hero{min-height:calc(100svh - 73px);display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 50% 120%,#5a3f17,transparent 60%)}
+.hero{min-height:calc(100svh - 73px);display:grid;place-items:center;text-align:center;background:linear-gradient(rgba(18,16,13,.82),rgba(18,16,13,.7)),url(../images/dining-room.jpg) center/cover}
 .hero h1{font-weight:500;font-size:clamp(3rem,2rem + 7vw,8rem)}.hero em{color:var(--accent)}
 .plate{width:min(240px,60vw);margin:0 auto 26px}
 .center{text-align:center}.center .chips{justify-content:center}
@@ -23,7 +23,7 @@ input,select{background:#1d1a15;color:#efe6d2;border-radius:0}
 </style></head><body>
 <header class="top"><div class="wrap"><a class="logo" href="#">The Golden Table</a><button class="menu-btn" aria-expanded="false">Menu</button><nav><a href="#story">Our kitchen</a><a href="#menu">Menu</a><a href="#reserve">Reserve</a></nav></div></header>
 <section class="hero"><div class="wrap"><svg class="plate" viewBox="0 0 200 200" fill="none" stroke="#c9a45c" aria-hidden="true"><circle cx="100" cy="100" r="95"/><circle cx="100" cy="100" r="70"/><path d="M70 110c10-45 50-45 60 0M62 118h76M100 65v-10"/></svg><p class="kicker">Dinner from 7 pm</p><h1>Slow food,<br><em>warm company.</em></h1><div class="row" style="justify-content:center;margin-top:36px"><a class="btn" href="#reserve">Reserve a table</a><a class="btn ghost" href="#menu">See the menu</a></div></div></section>
-<section id="story" class="center"><div class="wrap" style="max-width:760px"><p class="kicker">Our kitchen</p><h2>Cooked over fire, served without hurry.</h2><p>Seasonal produce, hand-ground spices and a tandoor that is lit every afternoon. The menu changes as the market does.</p></div></section>
+<section id="story" class="center"><div class="wrap" style="max-width:760px"><p class="kicker">Our kitchen</p><h2>Cooked over fire, served without hurry.</h2><p>Seasonal produce, hand-ground spices and a tandoor that is lit every afternoon. The menu changes as the market does.</p><div class="g2" style="margin-top:36px"><img class="photo" src="../images/paneer-tikka.jpg" alt="Paneer tikka on a hot skillet" style="aspect-ratio:4/3"><img class="photo" src="../images/curry.jpg" alt="Bowls of curry with rice" style="aspect-ratio:4/3"></div></div></section>
 <section id="menu" style="background:#18150f"><div class="wrap center"><p class="kicker">The menu</p><h2>Tonight</h2><div class="chips" data-target="#dishes"><button class="chip" value="all" aria-pressed="true">Everything</button><button class="chip" value="start" aria-pressed="false">Starters</button><button class="chip" value="main" aria-pressed="false">Mains</button><button class="chip" value="sweet" aria-pressed="false">Desserts</button></div></div>
 <div class="wrap menu" id="dishes">
 <div data-cat="start"><div class="dish"><h3>Saffron paneer tikka</h3><i></i><span>₹360</span></div><p>Charred, with mint and pickled onion</p></div><div data-cat="start"><div class="dish"><h3>Burnt garlic mushrooms</h3><i></i><span>₹320</span></div><p>Brown butter and curry leaf</p></div>

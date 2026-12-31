@@ -28,6 +28,13 @@ const projects = [
   { name: "Evergreen Estates", slug: "evergreen-estates", type: "Real Estate Website", category: "Real Estate", color: "project-peach" },
   { name: "The Grand Retreat", slug: "grand-retreat", type: "Hotel Website", category: "Hospitality", color: "project-blue" },
   { name: "Creative Canvas", slug: "creative-canvas", type: "Artist Portfolio", category: "Creative", color: "project-rose" },
+  // Built from sample_websites/ with `npm run build:samples`
+  { name: "Aurelia Grand Hotel", slug: "aurelia-hotel", type: "Hotel Website", category: "Hospitality", color: "project-gold" },
+  { name: "Clarity Clinic", slug: "clarity-clinic", type: "Clinic Website", category: "Healthcare", color: "project-blue" },
+  { name: "FlowSync", slug: "flowsync", type: "Software Product Website", category: "Corporate", color: "project-peach" },
+  { name: "Nexora Studio", slug: "nexora-studio", type: "Creative Studio Website", category: "Creative", color: "project-rose" },
+  { name: "Olive & Ember", slug: "olive-ember", type: "Restaurant Website", category: "Restaurants", color: "project-peach" },
+  { name: "Saffron & Sage", slug: "saffron-sage", type: "Restaurant Website", category: "Restaurants", color: "project-gold" },
 ];
 
 function Portfolio() {

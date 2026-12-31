@@ -137,8 +137,8 @@ function App() {
       <section className="story section" id="story">
         <div className="story-image">
           <img
-            src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1100&q=85"
-            alt="Warm restaurant dining atmosphere"
+            src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=1100&q=85"
+            alt="Chef finishing plates at the pass"
           />
           <div className="image-label">A PLACE TO SLOW DOWN</div>
         </div>

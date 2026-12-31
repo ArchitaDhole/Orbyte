@@ -1,5 +1,5 @@
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
 
 :root {
   --cream: #f5f1e8;
@@ -131,7 +131,7 @@ button {
 }
 
 .hero-image {
-  background: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2000&q=90') center 55% / cover;
+  background: url('https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&w=2000&q=90') center 55% / cover;
 }
 
 .hero-overlay {
@@ -410,7 +410,7 @@ h2 em {
 
 .experience-image {
   min-height: 650px;
-  background: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=85') center / cover;
+  background: url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1400&q=85') center / cover;
 }
 
 .experience-copy {
@@ -865,4 +865,48 @@ h2 em {
     grid-template-columns: 1fr;
     gap: 0;
   }
+}
+
+/* ========================================
+   WOOD-FIRE LOOK: dark, centred, condensed
+======================================== */
+:root {
+  --cream: #14100e;
+  --paper: #1d1714;
+  --dark: #f4e8da;
+  --green: #2b1a12;
+  --orange: #e4662a;
+  --muted: #b3a294;
+  --line: rgba(244, 232, 218, 0.16);
+  color-scheme: dark;
+}
+
+.brand, .hero h1, .story h2, .section-heading h2, .experience h2,
+.reserve h2, .faq h2, .dish-title h3, .reservation-form h3, .success-message h4 {
+  font-family: 'Oswald', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+h1 em, h2 em { color: var(--orange); font-style: normal; }
+
+.hero { justify-content: center; text-align: center; color: #fff; }
+.hero-image { background-position: center 30%; }
+.hero-overlay {
+  background: radial-gradient(ellipse at center, rgba(12, 8, 6, 0.45), rgba(12, 8, 6, 0.85)),
+    linear-gradient(0deg, var(--cream), transparent 25%);
+}
+.hero-content { margin: 0 6%; max-width: 900px; }
+.hero-content p { margin-left: auto; margin-right: auto; }
+.hero .eyebrow, .hero-actions { justify-content: center; }
+
+.btn-primary, .nav-reserve { border-radius: 40px; color: #fff; }
+.nav-reserve { background: var(--orange); }
+.dish-image, .story-image img { border-radius: 14px; }
+
+.reservation-form { background: var(--paper); }
+.footer { background: #0c0908; color: var(--dark); }
+
+@media (max-width: 420px) {
+  .hero-actions { align-items: center; }
 }

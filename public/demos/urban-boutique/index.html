@@ -12,7 +12,7 @@
 h1{font-size:clamp(3.2rem,1rem + 11vw,10rem);text-transform:uppercase;line-height:.9;letter-spacing:-.04em;font-weight:800}
 h1 span{-webkit-text-stroke:2px var(--ink);color:transparent}
 .split{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px}
-.look{aspect-ratio:3/4;overflow:hidden}.look svg{width:100%;height:100%;transition:transform .5s}.look:hover svg{transform:scale(1.07)}
+.look{aspect-ratio:3/4;overflow:hidden}.look img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s}.look:hover img{transform:scale(1.07)}
 .tape{background:var(--ink);color:#fff;padding:14px 0;white-space:nowrap;overflow:hidden;font-family:var(--display);font-weight:700;text-transform:uppercase}
 .tape div{display:inline-block;animation:move 22s linear infinite}@keyframes move{to{transform:translateX(-50%)}}
 .item .look{margin-bottom:14px}.item p{display:flex;justify-content:space-between;font-weight:600}
@@ -22,15 +22,15 @@ h1 span{-webkit-text-stroke:2px var(--ink);color:transparent}
 </style></head><body>
 <header class="top"><div class="wrap"><a class="logo" href="#">URBAN/BOUTIQUE</a><button class="menu-btn" aria-expanded="false">Menu</button><nav><a href="#shop">Shop</a><a href="#about">Our way</a><a href="#visit">Visit</a></nav></div></header>
 <section style="padding-top:40px"><div class="wrap"><p class="kicker">Season 01</p><h1>Wear the<br><span>city</span> softly</h1><div class="split" aria-hidden="true">
-<div class="look"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="#c8b8a6"/><circle cx="150" cy="95" r="38" fill="#8d5a41"/><path d="M95 150h110l25 250H70z" fill="#e4472b"/></svg></div>
-<div class="look"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="#2f4538"/><circle cx="150" cy="95" r="38" fill="#c58b6a"/><path d="M90 150h120l-10 130h-35l-15-80-15 80h-35z" fill="#f4efe9"/><path d="M100 280h40l-5 120h-30zM160 280h40l-5 120h-30z" fill="#141414"/></svg></div>
-<div class="look"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="#e7c36a"/><circle cx="150" cy="95" r="38" fill="#6f4534"/><path d="M110 150h80l60 250H50z" fill="#1f2a5a"/></svg></div></div></div></section>
+<div class="look"><img class="photo" src="../images/look-red.jpg" alt="Model in a red printed dress"></div>
+<div class="look"><img class="photo" src="../images/look-yellow.jpg" alt="Model in a yellow co-ord set"></div>
+<div class="look"><img class="photo" src="../images/look-city.jpg" alt="Shopper in a burgundy coat"></div></div></div></section>
 <div class="tape" aria-hidden="true"><div>New arrivals ✦ Small batches ✦ Natural fabrics ✦ New arrivals ✦ Small batches ✦ Natural fabrics ✦ New arrivals ✦ Small batches ✦ Natural fabrics ✦ New arrivals ✦ Small batches ✦ Natural fabrics ✦ </div></div>
 <section id="shop"><div class="wrap"><h2>The edit</h2><div class="chips" data-target="#rack"><button class="chip" value="all" aria-pressed="true">All</button><button class="chip" value="top" aria-pressed="false">Tops</button><button class="chip" value="dress" aria-pressed="false">Dresses</button><button class="chip" value="bag" aria-pressed="false">Bags</button></div><div class="g4" id="rack">
-<article class="item" data-cat="top"><div class="look"><svg viewBox="0 0 300 400"><rect width="300" height="400" fill="#e9e2d8"/><path d="M95 90l55 20 55-20 55 55-35 30-20-15v160H95V160l-20 15-35-30z" fill="#3d5a80"/></svg></div><p><span>Boxy linen tee</span><span>₹1,290</span></p></article>
-<article class="item" data-cat="dress"><div class="look"><svg viewBox="0 0 300 400"><rect width="300" height="400" fill="#efd9d1"/><path d="M120 70h60l-8 90 58 180H70l58-180z" fill="#e4472b"/></svg></div><p><span>Market day dress</span><span>₹2,450</span></p></article>
-<article class="item" data-cat="bag"><div class="look"><svg viewBox="0 0 300 400"><rect width="300" height="400" fill="#dbe3d6"/><path d="M110 190v-45c0-55 80-55 80 0v45" fill="none" stroke="#141414" stroke-width="10"/><rect x="65" y="180" width="170" height="150" rx="16" fill="#a8743f"/></svg></div><p><span>Everyday satchel</span><span>₹1,890</span></p></article>
-<article class="item" data-cat="top"><div class="look"><svg viewBox="0 0 300 400"><rect width="300" height="400" fill="#dcdcea"/><path d="M100 80l50 40 50-40 60 40 10 190h-45l-10-130v170H85V180l-10 130H30l10-190z" fill="#2f4538"/></svg></div><p><span>Weekend overshirt</span><span>₹2,100</span></p></article></div></div></section>
+<article class="item" data-cat="top"><div class="look"><img class="photo" src="../images/tee.jpg" alt="Boxy linen tee"></div><p><span>Boxy linen tee</span><span>₹1,290</span></p></article>
+<article class="item" data-cat="dress"><div class="look"><img class="photo" src="../images/floral-dress.jpg" alt="Market day dress"></div><p><span>Market day dress</span><span>₹2,450</span></p></article>
+<article class="item" data-cat="bag"><div class="look"><img class="photo" src="../images/satchel.jpg" alt="Everyday satchel"></div><p><span>Everyday satchel</span><span>₹1,890</span></p></article>
+<article class="item" data-cat="top"><div class="look"><img class="photo" src="../images/jacket.jpg" alt="Weekend bomber"></div><p><span>Weekend bomber</span><span>₹2,100</span></p></article></div></div></section>
 <section id="about"><div class="wrap g2"><h2>Fewer pieces, worn more often.</h2><p style="font-size:1.2rem">We stock small runs in breathable fabrics, chosen to mix with what you already own. When something sells out, we would rather try something new than overproduce.</p></div></section>
 <section id="visit" class="visit"><div class="wrap g2"><div><h2>Get first look</h2><p>Hear about new arrivals before they reach the shop floor.</p></div><form data-demo="You are on the list."><label>Email<input type="email" required></label><button class="btn">Join the list</button></form></div></section>
 <footer><div class="wrap">Fictional fashion store created for a concept website.</div></footer>
