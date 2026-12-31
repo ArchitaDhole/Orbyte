@@ -39,14 +39,14 @@ function About() {
         </div>
 
         <div className="hero-arch" aria-hidden="true">
-          <span>O</span>
+          <img src="/brand/logo.png" alt="" />
           <small>Ideas · Design · Development</small>
         </div>
       </section>
 
       <section className="section about-story">
         <div className="about-story-visual">
-          <div className="about-symbol">O</div>
+          <img className="about-symbol" src="/brand/logo.png" alt="Orbyte logo" />
           <span>DESIGN · DEVELOPMENT · DIGITAL</span>
           <h3>Every great digital experience starts with an idea.</h3>
         </div>

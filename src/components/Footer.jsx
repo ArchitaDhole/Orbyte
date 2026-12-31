@@ -7,7 +7,7 @@ function Footer() {
       <div className="footer-top">
         <div className="footer-brand">
           <Link to="/" className="nav-brand">
-            <span className="brand-symbol">O</span>
+            <img className="brand-symbol" src="/brand/logo.png" alt="" />
             <span className="brand-text">
               <strong>Orbyte</strong>
               <small>DESIGN · DEVELOPMENT · DIGITAL</small>

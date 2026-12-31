@@ -437,38 +437,13 @@
   line-height: 1.75;
 }
 
-.home-page .service-card > a {
-  width: 38px;
-  height: 38px;
 
-  display: grid;
-  place-items: center;
-
-  margin-top: 20px;
-  color: var(--home-red);
-  background: #f6e8e2;
-  border-radius: 50%;
-
-  transition: 0.25s ease;
-}
-
-.home-page .service-card > a:hover {
-  color: white;
-  background: var(--home-red);
-}
 
 /* =========================================
    BEFORE & AFTER
 ========================================= */
 
-.home-page .redesign-section {
-  background: linear-gradient(180deg, var(--home-bg), #f1e7da);
-}
 
-.home-page .redesign-cta {
-  margin-top: 28px;
-  text-align: center;
-}
 
 /* =========================================
    PROJECT SHOWCASE
@@ -758,13 +733,6 @@
   transform: rotate(45deg);
 }
 
-.home-page .concept-disclaimer {
-  margin-top: 35px;
-  color: var(--home-muted);
-  font-size: 12px;
-  line-height: 1.7;
-  text-align: center;
-}
 
 /* =========================================
    WHY WORK WITH US

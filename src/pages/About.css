@@ -224,3 +224,21 @@
     height: 340px;
   }
 }
+
+/* the logo, on a light disc so it stands out against the dark panels */
+.about-symbol,
+.about-page .hero-arch img {
+  object-fit: contain;
+  background: #faf7f1;
+  border-radius: 50%;
+}
+
+.about-symbol {
+  padding: 8px;
+}
+
+.about-page .hero-arch img {
+  width: min(70%, 240px);
+  aspect-ratio: 1;
+  padding: 14px;
+}

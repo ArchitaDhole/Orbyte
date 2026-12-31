@@ -12,7 +12,6 @@ import {
   Layers3,
   Globe,
 } from "lucide-react";
-import BeforeAfter from "../components/BeforeAfter";
 import LaunchProcess from "../components/LaunchProcess";
 import "./Home.css";
 
@@ -195,43 +194,8 @@ function Home() {
               <div className="service-icon">{service.icon}</div>
               <h3>{service.title}</h3>
               <p>{service.text}</p>
-
-              <Link
-                to="/services"
-                aria-label={`Explore ${service.title}`}
-              >
-                <ArrowUpRight size={19} />
-              </Link>
             </motion.article>
           ))}
-        </div>
-      </section>
-
-      {/* BEFORE & AFTER */}
-      <section className="section redesign-section">
-        <div className="section-heading">
-          <div>
-            <span className="eyebrow">BEFORE &amp; AFTER</span>
-            <h2>
-              Same business. <span>A whole new impression.</span>
-            </h2>
-          </div>
-
-          <p className="heading-description">
-            Drag the handle to see how a redesign can change the way a website feels.
-          </p>
-        </div>
-
-        <BeforeAfter />
-
-        <p className="concept-disclaimer">
-          A demonstration concept for a fictional clinic, not a client project.
-        </p>
-
-        <div className="redesign-cta">
-          <Link to="/contact" className="primary-button">
-            Redesign My Website <ArrowUpRight size={18} />
-          </Link>
         </div>
       </section>
 
