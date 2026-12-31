@@ -27,19 +27,26 @@ const values = [
 
 function About() {
   return (
-    <div className="page">
+    <div className="page about-page">
       <section className="page-hero">
+        <div className="hero-copy">
         <span className="eyebrow">ABOUT OUR STUDIO</span>
         <h1>Good design.<br /><span>Meaningful digital work.</span></h1>
         <p>
           We bring creativity and technology together to help businesses
           build a confident, memorable, and effective online presence.
         </p>
+        </div>
+
+        <div className="hero-arch" aria-hidden="true">
+          <span>O</span>
+          <small>Ideas · Design · Development</small>
+        </div>
       </section>
 
       <section className="section about-story">
         <div className="about-story-visual">
-          <div className="about-symbol">A</div>
+          <div className="about-symbol">O</div>
           <span>DESIGN · DEVELOPMENT · DIGITAL</span>
           <h3>Every great digital experience starts with an idea.</h3>
         </div>

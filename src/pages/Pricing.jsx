@@ -20,14 +20,29 @@ const projectTypes = [
 
 function Pricing() {
   return (
-    <div className="page">
+    <div className="page pricing-page">
       <section className="page-hero">
+        <div className="hero-copy">
         <span className="eyebrow">PRICING & PROPOSALS</span>
         <h1>Clear scope.<br /><span>Thoughtful pricing.</span></h1>
         <p>Every project is different. We build a proposal around your requirements, priorities, and budget.</p>
         <Link to="/contact" className="primary-button">
           Get a Project Quote <ArrowUpRight size={18} />
         </Link>
+        </div>
+
+        <div className="proposal-sheet">
+          <strong>Your proposal</strong>
+          <ul>
+            {["Project scope", "Pages and features", "Timeline", "Price breakdown", "Optional add-ons"].map((item) => (
+              <li key={item}>
+                <span>{item}</span>
+                <Check size={16} />
+              </li>
+            ))}
+          </ul>
+          <p>Agreed with you before work begins.</p>
+        </div>
       </section>
 
       <section className="section pricing-section">

@@ -1,3 +1,8 @@
+/* Page stylesheets that the components do not import themselves */
+@import "./pages/About.css";
+@import "./pages/Pricing.css";
+@import "./pages/Contact.css";
+@import "./pages/Admin.css";
 
 /* ========================================
    SHARED LAYOUT
@@ -9,9 +14,8 @@
 }
 
 .section {
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 110px 7%;
+  width: 100%;
+  padding: var(--space) var(--pad-x);
 }
 
 /* ========================================
@@ -21,8 +25,15 @@
 h1,
 h2,
 h3 {
-  font-family: "Playfair Display", serif;
+  font-family: "Playfair Display", Georgia, serif;
   font-weight: 600;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+:where(h2) {
+  font-size: clamp(2rem, 1.45rem + 2.2vw, 3.1rem);
+  line-height: 1.2;
 }
 
 h1 span,
@@ -61,13 +72,15 @@ h2 span {
 }
 
 .primary-button {
-  padding: 16px 22px;
+  min-height: 52px;
+  padding: 15px 23px;
   background: var(--red);
   color: #fff;
   border: 1px solid var(--red);
-  border-radius: 5px;
+  border-radius: 6px;
   font-size: 13px;
   font-weight: 600;
+  text-align: center;
 }
 
 .primary-button:hover {
@@ -76,7 +89,14 @@ h2 span {
   transform: translateY(-2px);
 }
 
+.primary-button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+}
+
 .text-button {
+  min-height: 32px;
   color: var(--red);
   font-size: 13px;
   font-weight: 600;
@@ -88,18 +108,84 @@ h2 span {
 }
 
 /* ========================================
+   PAGE HERO + BOTTOM CTA (defaults)
+   :where() keeps these weak so each page can override them
+======================================== */
+
+:where(.page-hero, .bottom-cta) {
+  padding: var(--space) var(--pad-x);
+  text-align: center;
+}
+
+:where(.page-hero) {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(201, 155, 53, 0.14), transparent 35%),
+    radial-gradient(circle at 85% 80%, rgba(232, 93, 42, 0.11), transparent 36%),
+    #f0e8dc;
+}
+
+:where(.bottom-cta) {
+  background: #f0e5d6;
+}
+
+:where(.page-hero, .bottom-cta) .eyebrow {
+  justify-content: center;
+}
+
+:where(.page-hero h1) {
+  max-width: 18ch;
+  margin: 20px auto 0;
+  font-size: clamp(2.25rem, 1.4rem + 3.8vw, 4.375rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+:where(.bottom-cta h2) {
+  max-width: 20ch;
+  margin: 20px auto 0;
+}
+
+:where(.page-hero p, .bottom-cta p) {
+  max-width: 60ch;
+  margin: 22px auto 32px;
+  color: var(--muted);
+  font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.1rem);
+  line-height: 1.75;
+}
+
+:where(.page-hero p:last-child) {
+  margin-bottom: 0;
+}
+
+/* ========================================
+   SHARED ICON
+======================================== */
+
+:where(.service-icon) {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  color: var(--red);
+  background: linear-gradient(135deg, #f8e8df, #f4eee2);
+  border: 1px solid rgba(201, 155, 53, 0.2);
+  border-radius: var(--radius);
+}
+
+/* ========================================
    FOOTER
 ======================================== */
 
 .footer {
-  padding: 75px 7% 25px;
+  padding: var(--space) var(--gutter) 25px;
   background: #211c19;
   color: white;
 }
 
 .footer-top {
-  max-width: 1440px;
-  margin: auto;
+  max-width: var(--content);
+  margin: 0 auto;
   display: grid;
   grid-template-columns: 1.5fr 1fr 1fr 1fr;
   gap: 55px;
@@ -147,6 +233,7 @@ h2 span {
 }
 
 .footer-column a {
+  min-height: 24px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -176,8 +263,8 @@ h2 span {
 }
 
 .footer-bottom {
-  max-width: 1440px;
-  margin: auto;
+  max-width: var(--content);
+  margin: 0 auto;
   padding-top: 25px;
   border-top: 1px solid #403730;
   display: flex;
@@ -191,36 +278,14 @@ h2 span {
    RESPONSIVE SHARED STYLES
 ======================================== */
 
-@media (max-width: 1100px) {
-  .footer-top {
-    gap: 35px;
-  }
-}
-
 @media (max-width: 850px) {
-  .section {
-    padding: 80px 5%;
-  }
-
   .footer-top {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 25px;
   }
 }
 
 @media (max-width: 600px) {
-  .section {
-    padding: 65px 5%;
-  }
-
-  .footer {
-    padding: 60px 5% 25px;
-  }
-
-  .footer-top {
-    grid-template-columns: 1fr 1fr;
-    gap: 40px 25px;
-  }
-
   .footer-brand {
     grid-column: 1 / -1;
   }
@@ -229,14 +294,34 @@ h2 span {
     flex-direction: column;
     line-height: 1.7;
   }
+
+  :where(.page-hero, .bottom-cta) .primary-button {
+    width: 100%;
+    max-width: 340px;
+  }
 }
 
 @media (max-width: 360px) {
   .footer-top {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
+}
 
-  .footer-brand {
-    grid-column: auto;
-  }
+/* ========================================
+   FULL-SCREEN FIRST VIEW
+   The next section appears only after scrolling
+======================================== */
+
+.page .page-hero,
+.home-page .hero,
+.section.admin-login-section {
+  min-height: calc(100vh - var(--nav-h));
+  min-height: calc(100svh - var(--nav-h)); /* allows for mobile browser bars */
+}
+
+.page .page-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }

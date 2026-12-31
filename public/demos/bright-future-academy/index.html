@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bright Future Academy (Concept demo)</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../demo.css">
+<style>
+:root{--bg:#fffdf5;--ink:#1f2557;--accent:#3b4ce0;--display:Fredoka,sans-serif;--body:Nunito,sans-serif;--round:16px}
+.hero-bg{background:#ffd84d}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.btn{box-shadow:0 5px 0 #1f2557;border:2px solid #1f2557}.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #1f2557}
+.course{border:2px solid var(--ink);border-radius:22px;overflow:hidden;background:#fff;box-shadow:6px 6px 0 var(--ink);transition:.2s}.course:hover{transform:translate(-3px,-3px);box-shadow:10px 10px 0 var(--ink)}
+.course div:first-child{padding:30px;font-size:3rem}.course div:last-child{padding:22px}
+.tag{display:inline-block;padding:3px 12px;border-radius:20px;background:#eef0ff;font-size:.75rem;font-weight:700;margin-bottom:8px}
+.step{padding:28px;border-radius:22px;color:#fff}.step b{font:700 3rem var(--display);opacity:.6}
+input,select{border:2px solid var(--ink)}
+@media(max-width:800px){.hero{grid-template-columns:1fr}}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="#">★ Bright Future</a><button class="menu-btn" aria-expanded="false">Menu</button><nav><a href="#courses">Courses</a><a href="#how">How we teach</a><a href="#enrol">Admissions</a></nav></div></header>
+<section class="hero-bg"><div class="wrap hero"><div><p class="kicker">Coaching for classes 6 to 12</p><h1>Curious today, confident tomorrow.</h1><p style="margin:22px 0 30px;font-size:1.15rem;max-width:46ch">Small batches, patient teachers and regular feedback for students and parents.</p><div class="row"><a class="btn" href="#enrol">Book a free demo class</a><a class="btn ghost" href="#courses">Browse courses</a></div></div>
+<svg viewBox="0 0 400 360" aria-hidden="true"><circle cx="200" cy="180" r="170" fill="#fff"/><path d="M80 240l120-40 120 40-120 40z" fill="#3b4ce0"/><path d="M90 250v25l110 37 110-37v-25l-110 37z" fill="#1f2557"/><path d="M200 60l18 38 42 5-31 29 8 42-37-21-37 21 8-42-31-29 42-5z" fill="#ff6b5b"/></svg></div></section>
+<section id="courses"><div class="wrap"><p class="kicker">Courses</p><h2>Find your class</h2><div class="chips" data-target="#list"><button class="chip" value="all" aria-pressed="true">All</button><button class="chip" value="school" aria-pressed="false">School support</button><button class="chip" value="exam" aria-pressed="false">Exam prep</button><button class="chip" value="skill" aria-pressed="false">Skills</button></div><div class="g3" id="list">
+<article class="course" data-cat="school"><div style="background:#d9f2e6">📐</div><div><span class="tag">Classes 6–8</span><h3>Maths foundations</h3><p>3 sessions a week</p></div></article><article class="course" data-cat="school"><div style="background:#ffe2de">🔬</div><div><span class="tag">Classes 9–10</span><h3>Science lab club</h3><p>Weekends</p></div></article><article class="course" data-cat="exam"><div style="background:#e3e6ff">🎯</div><div><span class="tag">Classes 11–12</span><h3>Entrance preparation</h3><p>5 sessions a week</p></div></article><article class="course" data-cat="exam"><div style="background:#fff1c2">📝</div><div><span class="tag">Classes 10, 12</span><h3>Board revision</h3><p>Mock papers and review</p></div></article><article class="course" data-cat="skill"><div style="background:#f0e0ff">🗣️</div><div><span class="tag">All ages</span><h3>Spoken English</h3><p>Evenings</p></div></article><article class="course" data-cat="skill"><div style="background:#dff0ff">💻</div><div><span class="tag">Classes 6–10</span><h3>Young coders</h3><p>Saturdays</p></div></article></div></div></section>
+<section id="how"><div class="wrap"><h2>How we teach</h2><div class="g3"><div class="step" style="background:#3b4ce0"><b>1</b><h3>Understand</h3><p>Concepts explained with examples.</p></div><div class="step" style="background:#e85a4b"><b>2</b><h3>Practise</h3><p>Worksheets matched to each student.</p></div><div class="step" style="background:#1d8a68"><b>3</b><h3>Review</h3><p>Monthly progress shared with parents.</p></div></div></div></section>
+<section id="enrol" style="background:#e3e6ff"><div class="wrap g2"><div><p class="kicker">Admissions</p><h2>Try a class first</h2><p>Leave your details and we would call to arrange a free demo session.</p></div><form data-demo="Demo class requested."><label>Student name<input required></label><label>Class<select><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></label><label>Parent mobile<input type="tel" pattern="[0-9]{10}" title="10 digits" required></label><button class="btn">Book demo class</button></form></div></section>
+<footer><div class="wrap">Fictional academy created for a concept website.</div></footer>
+<script src="../demo.js"></script>
+</body>
+</html>

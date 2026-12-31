@@ -1,65 +1,89 @@
-
 /* ========================================
    ORBYTE — SERVICES PAGE
-   Premium, responsive agency styling
+   Fluid, accessible, responsive
 ======================================== */
 
 .services-page {
+  /* Page tokens (fall back to your global variables) */
+  --sp-red: var(--red, #9f201c);
+  --sp-orange: var(--orange, #e85d2a);
+  --sp-gold: var(--gold, #c99b35);
+  --sp-gold-text: #806019;           /* darker gold, readable on white */
+  --sp-dark: var(--dark, #29231f);
+  --sp-muted: var(--muted, #6b6259);
+  --sp-gutter: var(--pad-x);
+  --sp-section: var(--space);
+  --sp-radius: 14px;
+
+  min-height: 100vh;                 /* fallback for older browsers */
+  min-height: 100svh;                /* fits mobile screens with browser bars */
   background: var(--cream, #fbf7f1);
+  overflow-wrap: break-word;
 }
 
-/* HERO */
+.services-page *,
+.services-page *::before,
+.services-page *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- HERO ---------- */
 
 .services-page .page-hero {
   position: relative;
-  padding: clamp(75px, 10vw, 130px) 6%;
-  text-align: center;
   overflow: hidden;
+  padding: var(--sp-section) var(--sp-gutter);
+  text-align: center;
   background:
-    radial-gradient(circle at 15% 20%, rgba(201, 155, 53, 0.13), transparent 30%),
-    radial-gradient(circle at 85% 80%, rgba(232, 93, 42, 0.10), transparent 32%),
+    radial-gradient(circle at 15% 20%, rgba(201, 155, 53, 0.14), transparent 35%),
+    radial-gradient(circle at 85% 80%, rgba(232, 93, 42, 0.11), transparent 36%),
     #f0e8dc;
 }
 
-.services-page .page-hero .eyebrow {
+.services-page .page-hero .eyebrow,
+.services-page .bottom-cta .eyebrow {
   justify-content: center;
 }
 
 .services-page .page-hero h1 {
-  max-width: 900px;
-  margin: 25px auto 0;
-  font-size: clamp(42px, 5.5vw, 70px);
+  max-width: 18ch;
+  margin: 20px auto 0;
+  color: var(--sp-dark);
+  font-size: clamp(2.25rem, 1.4rem + 3.8vw, 4.375rem);
   line-height: 1.12;
-  letter-spacing: -1.8px;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
-.services-page .page-hero h1 span {
-  color: var(--red, #9f201c);
+.services-page .page-hero h1 span,
+.services-page .bottom-cta h2 span {
+  color: var(--sp-red);
 }
 
 .services-page .page-hero p {
-  max-width: 650px;
-  margin: 25px auto 32px;
-  color: var(--muted, #766c63);
-  font-size: 16px;
-  line-height: 1.85;
+  max-width: 60ch;
+  margin: 22px auto 32px;
+  color: var(--sp-muted);
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  line-height: 1.75;
+  text-wrap: pretty;
 }
 
-/* SERVICES SECTION */
+/* ---------- SERVICE GRID ---------- */
 
 .services-page .services-section {
-  padding: clamp(65px, 8vw, 110px) 6%;
+  padding: var(--sp-section) var(--sp-gutter);
 }
 
 .services-page .service-grid {
-  max-width: 1300px;
-  margin: auto;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 25px;
+  gap: clamp(16px, 2vw, 26px);
+  max-width: 1240px;
+  margin-inline: auto;
 }
 
-/* SERVICE CARD */
+/* ---------- SERVICE CARD ---------- */
 
 .services-page .service-card {
   position: relative;
@@ -67,238 +91,188 @@
   flex-direction: column;
   align-items: flex-start;
   min-width: 0;
-  min-height: 310px;
-  padding: 35px;
+  padding: clamp(24px, 2.8vw, 36px);
   overflow: hidden;
   background: #fffdfa;
-  border: 1px solid rgba(41, 35, 31, 0.08);
-  border-radius: 12px;
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease,
-    border-color 0.3s ease;
+  border: 1px solid rgba(41, 35, 31, 0.1);
+  border-radius: var(--sp-radius);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 .services-page .service-card::before {
   content: "";
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 0;
+  inset: 0 0 auto;
   height: 3px;
-  background: linear-gradient(
-    90deg,
-    var(--red, #9f201c),
-    var(--orange, #e85d2a),
-    var(--gold, #c99b35)
-  );
-  transition: width 0.35s ease;
+  background: linear-gradient(90deg, var(--sp-red), var(--sp-orange), var(--sp-gold));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
 }
 
-.services-page .service-card:hover {
-  transform: translateY(-7px);
-  border-color: rgba(159, 32, 28, 0.17);
-  box-shadow: 0 22px 55px rgba(55, 35, 22, 0.09);
+.services-page .service-card:focus-within {
+  border-color: var(--sp-red);
 }
 
-.services-page .service-card:hover::before {
-  width: 100%;
+.services-page .service-card:focus-within::before {
+  transform: scaleX(1);
 }
 
-/* ICON */
+/* ---------- ICON + NUMBER ---------- */
 
 .services-page .service-icon {
-  width: 58px;
-  height: 58px;
   display: grid;
   place-items: center;
-  color: var(--red, #9f201c);
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  color: var(--sp-red);
   background: linear-gradient(135deg, #f8e8df, #f4eee2);
-  border: 1px solid rgba(201, 155, 53, 0.15);
-  border-radius: 13px;
+  border: 1px solid rgba(201, 155, 53, 0.2);
+  border-radius: var(--sp-radius);
 }
 
 .services-page .service-icon svg {
-  width: 25px;
-  height: 25px;
+  width: 26px;
+  height: 26px;
   stroke-width: 1.7;
 }
 
-/* NUMBER */
-
 .services-page .service-number {
-  margin-top: 25px;
-  color: var(--gold, #c99b35);
-  font-size: 10px;
+  margin-top: 24px;
+  color: var(--sp-gold-text);
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 1.8px;
+  letter-spacing: 0.14em;
 }
 
-/* CARD CONTENT */
+/* ---------- CARD CONTENT ---------- */
 
 .services-page .service-card h3 {
-  margin-top: 14px;
-  color: var(--dark, #29231f);
-  font-family: "Playfair Display", serif;
-  font-size: 21px;
-  font-weight: 500;
-  line-height: 1.4;
+  margin: 10px 0 0;
+  color: var(--sp-dark);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.3rem, 1.2rem + 0.3vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.35;
 }
 
 .services-page .service-card p {
-  margin-top: 14px;
-  color: var(--muted, #766c63);
-  font-size: 13px;
-  line-height: 1.85;
+  margin: 12px 0 20px;
+  color: var(--sp-muted);
+  font-size: 0.95rem;
+  line-height: 1.75;
 }
 
-/* CARD LINK */
+/* Link: the whole card is clickable */
 
 .services-page .service-card > a {
   display: inline-flex;
   align-items: center;
   gap: 9px;
+  min-height: 44px;
   margin-top: auto;
-  padding-top: 25px;
-  color: var(--red, #9f201c);
-  font-size: 12px;
+  color: var(--sp-red);
+  font-size: 0.875rem;
   font-weight: 700;
   text-decoration: none;
-  transition: color 0.25s ease, gap 0.25s ease;
+  transition: gap 0.25s ease;
 }
 
-.services-page .service-card > a:hover {
-  color: var(--orange, #e85d2a);
-  gap: 14px;
+.services-page .service-card > a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
 
-/* BOTTOM CTA */
+.services-page .service-card > a:focus-visible {
+  outline: none;
+}
+
+.services-page .service-card > a:focus-visible::after {
+  outline: 3px solid var(--sp-red);
+  outline-offset: -5px;
+  border-radius: var(--sp-radius);
+}
+
+/* Hover only on devices with a mouse (no "stuck" hover on phones) */
+
+@media (hover: hover) {
+  .services-page .service-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(159, 32, 28, 0.2);
+    box-shadow: 0 22px 50px rgba(55, 35, 22, 0.1);
+  }
+
+  .services-page .service-card:hover::before {
+    transform: scaleX(1);
+  }
+
+  .services-page .service-card:hover > a {
+    gap: 14px;
+  }
+}
+
+/* Touch feedback */
+
+.services-page .service-card:active {
+  border-color: var(--sp-red);
+}
+
+/* ---------- BOTTOM CTA ---------- */
 
 .services-page .bottom-cta {
   position: relative;
   overflow: hidden;
-  padding: clamp(70px, 9vw, 110px) 6%;
+  padding: var(--sp-section) var(--sp-gutter);
   text-align: center;
   background:
-    radial-gradient(circle at 10% 90%, rgba(201, 155, 53, 0.12), transparent 28%),
+    radial-gradient(circle at 10% 90%, rgba(201, 155, 53, 0.14), transparent 35%),
     #f0e5d6;
 }
 
-.services-page .bottom-cta .eyebrow {
-  justify-content: center;
-}
-
 .services-page .bottom-cta h2 {
-  max-width: 850px;
-  margin: 22px auto 0;
-  font-family: "Playfair Display", serif;
-  font-size: clamp(36px, 4.5vw, 55px);
+  max-width: 20ch;
+  margin: 20px auto 0;
+  color: var(--sp-dark);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2rem, 1.4rem + 2.7vw, 3.5rem);
   font-weight: 500;
   line-height: 1.2;
-  letter-spacing: -1px;
-}
-
-.services-page .bottom-cta h2 span {
-  color: var(--red, #9f201c);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 .services-page .bottom-cta p {
-  max-width: 600px;
-  margin: 22px auto 32px;
-  color: var(--muted, #766c63);
-  font-size: 14px;
-  line-height: 1.8;
+  max-width: 58ch;
+  margin: 20px auto 32px;
+  color: var(--sp-muted);
+  font-size: 1rem;
+  line-height: 1.75;
 }
 
-/* TABLET */
+/* ---------- TABLET ---------- */
 
 @media (max-width: 1050px) {
   .services-page .service-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-  }
-
-  .services-page .service-card {
-    min-height: 290px;
-    padding: 30px;
   }
 }
 
-/* MOBILE */
+/* ---------- MOBILE ---------- */
 
 @media (max-width: 650px) {
-  .services-page .page-hero {
-    padding: 75px 6%;
-  }
-
-  .services-page .page-hero h1 {
-    font-size: clamp(39px, 10vw, 53px);
-    letter-spacing: -1.2px;
-  }
-
-  .services-page .page-hero p {
-    font-size: 14px;
-    line-height: 1.75;
-  }
-
-  .services-page .services-section {
-    padding: 55px 5%;
-  }
-
   .services-page .service-grid {
-    grid-template-columns: 1fr;
-    gap: 17px;
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 480px;
   }
 
-  .services-page .service-card {
-    min-height: auto;
-    padding: 27px;
-    border-radius: 10px;
-  }
-
-  .services-page .service-card h3 {
-    font-size: 20px;
-  }
-
-  .services-page .service-card p {
-    font-size: 13px;
-  }
-
-  .services-page .service-card > a {
-    margin-top: 10px;
-    padding-top: 22px;
-  }
-
-  .services-page .bottom-cta {
-    padding: 70px 6%;
-  }
-
-  .services-page .bottom-cta h2 {
-    font-size: 39px;
+  .services-page .service-number {
+    margin-top: 20px;
   }
 }
 
-/* SMALL MOBILE */
-
-@media (max-width: 380px) {
-  .services-page .page-hero h1 {
-    font-size: 36px;
-  }
-
-  .services-page .service-card {
-    padding: 23px;
-  }
-
-  .services-page .service-card h3 {
-    font-size: 20px;
-  }
-
-  .services-page .bottom-cta h2 {
-    font-size: 34px;
-  }
-}
-
-/* REDUCED MOTION */
+/* ---------- REDUCED MOTION ---------- */
 
 @media (prefers-reduced-motion: reduce) {
   .services-page .service-card,
@@ -310,4 +284,152 @@
   .services-page .service-card:hover {
     transform: none;
   }
+}
+
+/* ========================================
+   SERVICES LOOK: burgundy index
+======================================== */
+
+.page.services-page .page-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-content: center;
+  align-items: center;
+  gap: clamp(32px, 6vw, 90px);
+  text-align: left;
+}
+
+.page.services-page .page-hero .eyebrow {
+  justify-content: flex-start;
+}
+
+.page.services-page .page-hero h1,
+.page.services-page .page-hero p {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.page.services-page .hero-copy {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .page.services-page .page-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.page.services-page .page-hero {
+  color: #fff;
+  background: linear-gradient(135deg, #8e1c19, #4a100f);
+}
+
+.page.services-page .page-hero h1 {
+  color: #fff;
+}
+
+.page.services-page .page-hero h1 span,
+.page.services-page .page-hero .eyebrow {
+  color: #f0c778;
+}
+
+.page.services-page .page-hero p {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.page.services-page .page-hero .primary-button {
+  color: var(--dark);
+  background: #f0c778;
+  border-color: #f0c778;
+}
+
+.page.services-page .hero-index {
+  list-style: none;
+  counter-reset: item;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.page.services-page .hero-index li {
+  counter-increment: item;
+  display: flex;
+  gap: 18px;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  font-family: "Playfair Display", serif;
+  font-size: 1.05rem;
+}
+
+.page.services-page .hero-index li::before {
+  content: counter(item, decimal-leading-zero);
+  color: #f0c778;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.75rem;
+  line-height: 2;
+}
+
+/* rows with dividers instead of boxed cards */
+.page.services-page .service-grid {
+  column-gap: clamp(30px, 6vw, 90px);
+  row-gap: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.page.services-page .service-card {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  align-content: start;
+  column-gap: 22px;
+  padding: 36px 4px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(41, 35, 31, 0.16);
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+}
+
+.page.services-page .service-card > * {
+  grid-column: 2;
+  justify-self: start;
+}
+
+.page.services-page .service-card > .service-icon {
+  grid-column: 1;
+  grid-row: 1 / span 4;
+  border-radius: 50%;
+}
+
+.page.services-page .service-number {
+  margin: 0;
+}
+
+.page.services-page .bottom-cta {
+  background: #211c19;
+}
+
+.page.services-page .bottom-cta h2,
+.page.services-page .bottom-cta p {
+  color: #fff;
+}
+
+.page.services-page .bottom-cta h2 span,
+.page.services-page .bottom-cta .eyebrow {
+  color: #f0c778;
+}
+
+@media (max-width: 900px) {
+  .page.services-page .hero-index {
+    display: none;
+  }
+}
+
+@media (max-width: 800px) {
+  .page.services-page .service-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.page.services-page .page-hero h1 {
+  max-width: none;
+  font-size: clamp(2.25rem, 1.2rem + 2.7vw, 3.9rem);
 }

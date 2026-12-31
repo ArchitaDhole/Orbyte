@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evergreen Estates (Concept demo)</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../demo.css">
+<style>
+:root{--bg:#f6f7f2;--ink:#16291f;--accent:#2f6b4a;--display:"DM Serif Display",serif;--body:Figtree,sans-serif;--round:8px}
+h1,h2{font-weight:400}
+.hero{background:linear-gradient(#cfe0e4,#eef3e8);padding-bottom:0;text-align:center}.skyline{width:100%;display:block;margin-top:30px}
+.search{display:grid;grid-template-columns:1fr 1fr auto;gap:14px;align-items:end;margin-top:-34px;position:relative;padding:22px;background:#fff;border-radius:16px;box-shadow:0 20px 50px rgba(22,41,31,.15)}
+.home{background:#fff;border-radius:16px;overflow:hidden;border:1px solid #e0e6da}.home svg{width:100%}.home div{padding:20px}.price{font:400 1.6rem var(--display);color:var(--accent)}
+.calc{background:var(--ink);color:#fff;border-radius:24px;padding:clamp(24px,5vw,60px)}.calc input{padding:0;accent-color:#9fd0ae}.emi{font:400 clamp(2.4rem,6vw,4rem) var(--display);color:#9fd0ae}
+@media(max-width:700px){.search{grid-template-columns:1fr}}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="#">❧ Evergreen Estates</a><button class="menu-btn" aria-expanded="false">Menu</button><nav><a href="#homes">Homes</a><a href="#emi">EMI calculator</a><a href="#visit">Site visit</a></nav></div></header>
+<section class="hero"><div class="wrap"><p class="kicker">Homes with room to breathe</p><h1>Find the place you<br>will want to come back to.</h1></div><svg class="skyline" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 220v-50c200-60 400 10 600-30s400-40 600 20v60z" fill="#9dbf98"/><g fill="#2f6b4a"><path d="M150 180V110l60-45 60 45v70z"/><path d="M520 170V80h130v90z"/><path d="M880 185v-80l70-50 70 50v80z"/></g><g fill="#f6f7f2"><path d="M190 130h35v50h-35zM545 100h25v25h-25zM600 100h25v25h-25zM930 135h40v50h-40z"/></g><g fill="#1d4532"><circle cx="340" cy="150" r="36"/><circle cx="760" cy="140" r="44"/><circle cx="1100" cy="160" r="30"/></g></svg></section>
+<div class="wrap"><div class="search"><label>Property type<select id="type"><option value="all">Any type</option><option value="apartment">Apartment</option><option value="villa">Villa</option><option value="plot">Plot</option></select></label><label>Budget<select id="max"><option value="999">Any budget</option><option value="60">Up to ₹60 lakh</option><option value="100">Up to ₹1 crore</option><option value="200">Up to ₹2 crore</option></select></label><a class="btn" href="#homes">Show homes</a></div></div>
+<section id="homes"><div class="wrap"><h2>Available now (sample listings)</h2><p id="found" role="status" style="margin-bottom:20px"></p><div class="g3" id="listings"></div></div></section>
+<section id="emi"><div class="wrap calc g2"><div><p class="kicker" style="color:#9fd0ae">Plan ahead</p><h2>EMI calculator</h2><label>Loan amount: <span id="aOut"></span><input id="amt" type="range" min="10" max="200" value="60"></label><br><label>Interest rate: <span id="rOut"></span><input id="rate" type="range" min="6" max="14" step="0.1" value="8.5"></label><br><label>Years: <span id="yOut"></span><input id="yrs" type="range" min="5" max="30" value="20"></label></div><div style="align-self:center"><p>Estimated monthly payment</p><p class="emi" id="emiOut"></p><p style="opacity:.7;font-size:.85rem">An estimate only. Your lender sets the actual terms.</p></div></div></section>
+<section id="visit"><div class="wrap g2"><div><h2>Come and see it</h2><p>Photos only tell you so much. Choose a day and we would arrange a visit.</p></div><form data-demo="Site visit requested."><label>Name<input required></label><label>Mobile<input type="tel" required></label><label>Preferred date<input type="date" required></label><button class="btn">Request visit</button></form></div></section>
+<footer><div class="wrap">Fictional agency and listings created for a concept website.</div></footer>
+<script>
+const homes=[["Fern Court 2BHK","apartment",52,"980 sq ft","#dbe9ee"],["Cedar Villa","villa",145,"2,400 sq ft","#efe6d4"],["Meadow Plot","plot",38,"1,800 sq ft","#e2eeda"],["Lakeview 3BHK","apartment",88,"1,450 sq ft","#e6e2f0"],["Banyan House","villa",190,"3,100 sq ft","#f3e1d8"],["Orchard Plot","plot",64,"2,700 sq ft","#e9ecd4"]];
+const art={apartment:'<rect x="100" y="35" width="100" height="135" fill="#2f6b4a"/><path d="M115 55h25v22h-25zM160 55h25v22h-25zM115 95h25v22h-25zM160 95h25v22h-25zM138 135h24v35h-24z" fill="#fff"/>',villa:'<path d="M70 170V95l80-55 80 55v75z" fill="#2f6b4a"/><path d="M135 120h30v50h-30zM90 110h28v25H90zM182 110h28v25h-28z" fill="#fff"/>',plot:'<path d="M60 170l40-60h100l40 60z" fill="#9dbf98"/><circle cx="150" cy="80" r="32" fill="#2f6b4a"/><path d="M146 100h8v45h-8z" fill="#5a4030"/>'};
+const price=l=>l>=100?"₹"+(l/100).toFixed(2)+" Cr":"₹"+l+" L";
+function show(){const list=homes.filter(h=>(type.value==="all"||h[1]===type.value)&&h[2]<=+max.value);found.textContent=list.length+" "+(list.length===1?"home matches":"homes match");listings.innerHTML=list.map(h=>`<article class="home"><svg viewBox="0 0 300 180" style="background:${h[4]}" aria-hidden="true">${art[h[1]]}</svg><div><p class="price">${price(h[2])}</p><h3>${h[0]}</h3><p>${h[1]} · ${h[3]}</p></div></article>`).join("")}
+function emi(){const P=amt.value*100000,r=rate.value/1200,n=yrs.value*12,m=P*r*(1+r)**n/((1+r)**n-1);aOut.textContent=price(+amt.value);rOut.textContent=rate.value+"%";yOut.textContent=yrs.value;emiOut.textContent="₹"+Math.round(m).toLocaleString("en-IN")}
+type.onchange=max.onchange=show;amt.oninput=rate.oninput=yrs.oninput=emi;show();emi();
+</script>
+<script src="../demo.js"></script>
+</body>
+</html>

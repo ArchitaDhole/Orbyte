@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creative Canvas (Concept demo)</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600&family=Work+Sans:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="../demo.css">
+<style>
+:root{--bg:#fafafa;--ink:#111;--accent:#2340ff;--display:Unbounded,sans-serif;--body:"Work Sans",sans-serif;--round:40px}
+h1{font-size:clamp(2.2rem,1rem + 6vw,6rem);font-weight:600;letter-spacing:-.04em}h2{font-weight:400}
+.blob{display:inline-block;width:.8em;height:.8em;border-radius:50%;background:#ff5c39;vertical-align:-.02em}
+.wall{columns:3;column-gap:18px}.work{display:block;width:100%;margin-bottom:18px;border:0;padding:0;background:none;break-inside:avoid;text-align:left}.work svg{width:100%;transition:.3s}.work:hover svg{transform:scale(.97)}.work span{display:block;font-size:.85rem;margin-top:8px}
+dialog{margin:auto;width:min(640px,calc(100% - 30px));border:0;padding:20px;background:#fff}dialog::backdrop{background:rgba(0,0,0,.85)}dialog svg{width:100%;max-height:65vh}
+.dark{background:#111;color:#fafafa}
+@media(max-width:800px){.wall{columns:2}}@media(max-width:480px){.wall{columns:1}}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="#">Ira Sen</a><button class="menu-btn" aria-expanded="false">Menu</button><nav><a href="#work">Work</a><a href="#about">About</a><a href="#commission">Commission</a></nav></div></header>
+<section><div class="wrap"><p class="kicker">Painter and illustrator</p><h1>I paint the noise<br>until it gets quiet <span class="blob"></span></h1></div></section>
+<section id="work" style="padding-top:0"><div class="wrap"><div class="chips" data-target="#wall"><button class="chip" value="all" aria-pressed="true">All work</button><button class="chip" value="shape" aria-pressed="false">Shapes</button><button class="chip" value="land" aria-pressed="false">Landscapes</button></div><div class="wall" id="wall"></div></div></section>
+<section id="about" class="dark"><div class="wrap g2"><h2>About the studio</h2><p style="font-size:1.2rem">I work in acrylic and gouache, mostly large and mostly loud. Each series starts with a walk and a small notebook, and ends a few months later with far too much paint on the floor.</p></div></section>
+<section id="commission"><div class="wrap g2"><div><p class="kicker">Commissions</p><h2>Want one for your wall?</h2><p>Tell me the size, the space and the mood.</p></div><form data-demo="Your commission note is in."><label>Name<input required></label><label>Email<input type="email" required></label><label>About the piece<textarea rows="4" required></textarea></label><button class="btn">Send note</button></form></div></section>
+<footer><div class="wrap">Fictional artist created for a concept website.</div></footer>
+<dialog id="box" aria-label="Artwork"><div id="big"></div><div class="row" style="justify-content:space-between;margin-top:14px"><h3 id="name"></h3><button class="chip" id="shut">Close</button></div></dialog>
+<script>
+const works=[["Morning argument","shape",400,'<rect width="300" height="400" fill="#ff5c39"/><circle cx="150" cy="150" r="95" fill="#2340ff"/><path d="M0 400L150 180 300 400z" fill="#ffd23f"/>'],["Salt fields","land",240,'<rect width="300" height="240" fill="#f4d9c6"/><circle cx="220" cy="70" r="34" fill="#ff5c39"/><path d="M0 150q80-40 150 0t150-10v100H0z" fill="#3a7d6b"/><path d="M0 190q90-30 170 5t130-5v50H0z" fill="#111"/>'],["Three voices","shape",300,'<rect width="300" height="300" fill="#111"/><circle cx="80" cy="90" r="55" fill="#ffd23f"/><rect x="130" y="120" width="120" height="120" fill="#ff5c39"/><path d="M40 260l60-110 60 110z" fill="#f4f4f4"/>'],["Blue hour","land",380,'<rect width="300" height="380" fill="#1b2a7a"/><circle cx="90" cy="90" r="40" fill="#f4f1d8"/><path d="M0 260l90-90 70 60 80-100 60 70v180H0z" fill="#2340ff"/><path d="M0 310l120-60 180 50v80H0z" fill="#0d1440"/>'],["Fruit, loudly","shape",260,'<rect width="300" height="260" fill="#ffd23f"/><circle cx="100" cy="140" r="70" fill="#e0245e"/><circle cx="200" cy="150" r="60" fill="#ff8a1f"/><path d="M100 70q20-50 60-45-10 40-60 45z" fill="#2c7a4b"/>'],["Field notes","land",320,'<rect width="300" height="320" fill="#dfe8d5"/><path d="M0 180L300 120v200H0z" fill="#6f9a5b"/><path d="M0 240l300-30v110H0z" fill="#c9783a"/><rect x="190" y="90" width="50" height="60" fill="#111"/>']];
+const svg=w=>`<svg viewBox="0 0 300 ${w[2]}" role="img" aria-label="${w[0]}">${w[3]}</svg>`;
+wall.innerHTML=works.map((w,i)=>`<button class="work" data-cat="${w[1]}" data-i="${i}">${svg(w)}<span>${w[0]}</span></button>`).join("");
+wall.onclick=e=>{const b=e.target.closest(".work");if(!b)return;const w=works[b.dataset.i];big.innerHTML=svg(w);document.getElementById("name").textContent=w[0];box.showModal()};
+shut.onclick=()=>box.close();box.onclick=e=>{if(e.target===box)box.close()};
+</script>
+<script src="../demo.js"></script>
+</body>
+</html>

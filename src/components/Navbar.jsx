@@ -22,7 +22,7 @@ function Navbar() {
     <header className="navbar">
       <div className="navbar-inner">
         <Link to="/" className="nav-brand" onClick={closeMenu}>
-          <span className="brand-symbol">A</span>
+          <span className="brand-symbol">O</span>
           <span className="brand-text">
             <strong>Orbyte</strong>
             <small>DESIGN · DEVELOPMENT · DIGITAL</small>

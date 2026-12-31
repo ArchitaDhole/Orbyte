@@ -1,0 +1,49 @@
+/* Shared basics for the concept demos. Each site sets its own colours and fonts. */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.65;overflow-x:hidden;padding-bottom:64px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2.4rem,1.2rem + 5vw,5rem)}
+h2{font-size:clamp(1.8rem,1.3rem + 2vw,3rem);margin-bottom:28px}
+h3{font-size:1.25rem}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+svg{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+section{padding:clamp(56px,8vw,104px) 0}
+.kicker{font-size:.75rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.btn{display:inline-block;padding:14px 26px;border:1px solid var(--accent);border-radius:var(--round,6px);background:var(--accent);color:var(--on,#fff);font-weight:700;font-size:.9rem}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.g2,.g3,.g4{display:grid;gap:24px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px}
+.logo{font-family:var(--display);font-size:1.35rem;font-weight:700}
+nav{display:flex;gap:28px;font-size:.9rem}
+.menu-btn{display:none;background:none;border:1px solid currentColor;border-radius:6px;padding:8px 14px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.chip{padding:9px 18px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:40px;background:none;font-size:.85rem}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on,#fff)}
+[hidden]{display:none!important}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:.82rem;font-weight:700}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:8px;background:#fff;color:#1c1c1c;font-size:16px;font-weight:400}
+.sent{font-weight:700;font-size:.9rem}
+footer{padding:40px 0;font-size:.85rem;border-top:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}
+.demo-bar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100% - 20px);padding:9px 10px 9px 18px;border-radius:40px;background:#211c19;color:#fff;font:600 12px/1.3 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.demo-bar a{padding:7px 13px;border-radius:30px;white-space:nowrap}
+.demo-bar a:last-child{background:#9f201c}
+@media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+  .menu-btn{display:block}
+  nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:16px;padding:20px;background:var(--bg);border-bottom:1px solid var(--accent)}
+  nav.open{display:flex}
+  .g2{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){.g3,.g4{grid-template-columns:minmax(0,1fr)}.demo-bar span{display:none}.demo-bar{padding-left:10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}

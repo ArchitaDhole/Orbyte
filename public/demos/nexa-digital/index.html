@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexa Digital (Concept demo)</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../demo.css">
+<style>
+:root{--bg:#070b18;--ink:#e8ecff;--accent:#6d5cff;--display:"Space Grotesk",sans-serif;--body:"Space Grotesk",sans-serif;--round:10px}
+h1{letter-spacing:-.045em}
+.grad{background:linear-gradient(90deg,#8f7bff,#32e0c4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero{position:relative;text-align:center;background:radial-gradient(ellipse at 50% 0,#27206b,transparent 65%)}
+.dash{margin:56px auto 0;max-width:900px;padding:22px;border:1px solid #232c52;border-radius:18px;background:#0d1328;text-align:left;box-shadow:0 40px 90px rgba(109,92,255,.25)}
+.stat{padding:18px;border-radius:12px;background:#141c38}.stat b{display:block;font-size:1.8rem}
+.bars{display:flex;align-items:flex-end;gap:8px;height:160px;margin-top:18px}.bars i{flex:1;border-radius:6px 6px 0 0;background:linear-gradient(#32e0c4,#6d5cff)}
+.card{padding:30px;border:1px solid #232c52;border-radius:18px;background:linear-gradient(160deg,#10172f,#0a0f20);transition:.25s}.card:hover{border-color:#32e0c4;transform:translateY(-5px)}
+.num{color:#32e0c4;font-size:.8rem}
+.tabs{display:grid;grid-template-columns:260px 1fr;gap:28px}.tabs [role=tablist]{display:grid;gap:8px;align-content:start}
+.tabs button{text-align:left;padding:16px;border:1px solid #232c52;border-radius:12px;background:none}.tabs button[aria-selected=true]{background:var(--accent);border-color:var(--accent)}
+@media(max-width:760px){.tabs{grid-template-columns:1fr}}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="#">nexa<span class="grad">◆</span></a><button class="menu-btn" aria-expanded="false">Menu</button><nav><a href="#solutions">Solutions</a><a href="#how">How we work</a><a href="#talk">Contact</a></nav></div></header>
+<section class="hero"><div class="wrap"><p class="kicker">Technology consulting</p><h1>Systems that keep up<br><span class="grad">with your business.</span></h1><p style="margin:22px auto 30px;max-width:54ch;opacity:.75">We connect your tools, tidy your data and automate the work nobody wants to do by hand.</p><a class="btn" href="#talk">Book a discovery call</a>
+<div class="dash" aria-label="Sample dashboard with illustrative figures"><div class="g3"><div class="stat">Open tickets<b>18</b></div><div class="stat">Automated tasks<b>342</b></div><div class="stat">Uptime (sample)<b>99.9%</b></div></div><div class="bars" aria-hidden="true"><i style="height:35%"></i><i style="height:52%"></i><i style="height:44%"></i><i style="height:68%"></i><i style="height:60%"></i><i style="height:78%"></i><i style="height:72%"></i><i style="height:88%"></i><i style="height:80%"></i><i style="height:100%"></i></div></div></div></section>
+<section id="solutions"><div class="wrap"><p class="kicker">Solutions</p><h2>Where we help</h2><div class="g3"><div class="card"><p class="num">01</p><h3>Cloud migration</h3><p>Move without the weekend of panic.</p></div><div class="card"><p class="num">02</p><h3>Workflow automation</h3><p>Approvals, reports and reminders that run themselves.</p></div><div class="card"><p class="num">03</p><h3>Data dashboards</h3><p>One view your whole team can trust.</p></div></div></div></section>
+<section id="how"><div class="wrap"><p class="kicker">How we work</p><h2>A plain four-step path</h2><div class="tabs"><div role="tablist"><button role="tab" aria-selected="true">Audit</button><button role="tab" aria-selected="false">Design</button><button role="tab" aria-selected="false">Deliver</button><button role="tab" aria-selected="false">Support</button></div><div class="card" role="tabpanel"><h3 id="t">Audit</h3><p id="d">We map your current tools and find where time is being lost.</p></div></div></div></section>
+<section id="talk"><div class="wrap g2"><div><p class="kicker">Contact</p><h2>Tell us what is slowing you down.</h2></div><form data-demo="Thanks, your request is noted."><label>Work email<input type="email" required></label><label>Company<input required></label><label>The problem<textarea rows="4" required></textarea></label><button class="btn">Request a call</button></form></div></section>
+<footer><div class="wrap">Fictional company created for a concept website. Figures are illustrative.</div></footer>
+<script>
+const info={Audit:"We map your current tools and find where time is being lost.",Design:"You get a clear plan, with costs and risks, before anything changes.",Deliver:"We release in small steps so your team is never stuck.",Support:"We monitor, fix and improve after launch."};
+document.querySelector("[role=tablist]").onclick=e=>{const b=e.target.closest("button");if(!b)return;[...b.parentNode.children].forEach(x=>x.setAttribute("aria-selected",x===b));t.textContent=b.textContent;d.textContent=info[b.textContent]};
+</script>
+<script src="../demo.js"></script>
+</body>
+</html>

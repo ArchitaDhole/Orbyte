@@ -9,7 +9,7 @@ import {
   CalendarDays,
 } from "lucide-react";
 
-const ADMIN_EMAIL = "YOUR_ADMIN_EMAIL";
+const ADMIN_EMAIL = "architamdhole@gmail.com";
 
 function Admin() {
   const [session, setSession] = useState(null);

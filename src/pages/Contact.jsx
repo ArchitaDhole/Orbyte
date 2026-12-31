@@ -146,7 +146,7 @@ function Contact() {
 
             <div>
               <strong>Email</strong>
-              <p>hello@yourstudio.com</p>
+              <p>architaacdhole@gmail.com</p>
             </div>
           </div>
 

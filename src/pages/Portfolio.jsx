@@ -18,16 +18,16 @@ const categories = [
 ];
 
 const projects = [
-  { name: "The Academic Profile", type: "Professor Portfolio", category: "Professional", color: "project-blue" },
-  { name: "Modern Healthcare", type: "Clinic Website", category: "Healthcare", color: "project-peach" },
-  { name: "The Golden Table", type: "Restaurant Website", category: "Restaurants", color: "project-gold" },
-  { name: "Urban Boutique", type: "Fashion Business", category: "Small Business", color: "project-rose" },
-  { name: "Nexa Digital", type: "Corporate Website", category: "Corporate", color: "project-blue" },
-  { name: "Aura Collections", type: "Online Store", category: "E-commerce", color: "project-rose" },
-  { name: "Bright Future Academy", type: "Education Website", category: "Education", color: "project-gold" },
-  { name: "Evergreen Estates", type: "Real Estate Website", category: "Real Estate", color: "project-peach" },
-  { name: "The Grand Retreat", type: "Hotel Website", category: "Hospitality", color: "project-blue" },
-  { name: "Creative Canvas", type: "Artist Portfolio", category: "Creative", color: "project-rose" },
+  { name: "The Academic Profile", slug: "academic-profile", type: "Professor Portfolio", category: "Professional", color: "project-blue" },
+  { name: "Modern Healthcare", slug: "modern-healthcare", type: "Clinic Website", category: "Healthcare", color: "project-peach" },
+  { name: "The Golden Table", slug: "golden-table", type: "Restaurant Website", category: "Restaurants", color: "project-gold" },
+  { name: "Urban Boutique", slug: "urban-boutique", type: "Fashion Business", category: "Small Business", color: "project-rose" },
+  { name: "Nexa Digital", slug: "nexa-digital", type: "Corporate Website", category: "Corporate", color: "project-blue" },
+  { name: "Aura Collections", slug: "aura-collections", type: "Online Store", category: "E-commerce", color: "project-rose" },
+  { name: "Bright Future Academy", slug: "bright-future-academy", type: "Education Website", category: "Education", color: "project-gold" },
+  { name: "Evergreen Estates", slug: "evergreen-estates", type: "Real Estate Website", category: "Real Estate", color: "project-peach" },
+  { name: "The Grand Retreat", slug: "grand-retreat", type: "Hotel Website", category: "Hospitality", color: "project-blue" },
+  { name: "Creative Canvas", slug: "creative-canvas", type: "Artist Portfolio", category: "Creative", color: "project-rose" },
 ];
 
 function Portfolio() {
@@ -41,9 +41,19 @@ function Portfolio() {
   return (
     <div className="page portfolio-page">
       <section className="page-hero">
+        <div className="hero-copy">
         <span className="eyebrow">OUR WORK</span>
         <h1>Ideas, concepts &<br /><span>digital possibilities.</span></h1>
         <p>Explore website concepts across industries and discover what your own digital presence could look like.</p>
+        </div>
+
+        <div className="hero-wall" aria-hidden="true">
+          {projects.slice(0, 6).map((project) => (
+            <div className={`wall-tile ${project.color}`} key={project.name}>
+              <span>{project.name}</span>
+            </div>
+          ))}
+        </div>
       </section>
 
       <section className="section portfolio-section">
@@ -61,17 +71,9 @@ function Portfolio() {
 
         <div className="project-grid">
           {filteredProjects.map((project) => (
-            <article className="project-card" key={project.name}>
+            <a className="project-card" key={project.name} href={`/demos/${project.slug}/index.html`}>
               <div className={`project-art ${project.color}`}>
-                <div className="project-art-window">
-                  <div className="project-art-bar" />
-                  <div className="project-art-lines">
-                    <span />
-                    <span />
-                    <span />
-                  </div>
-                  <div className="project-art-block" />
-                </div>
+                <img className="project-shot" src={`/demos/previews/${project.slug}.jpg`} alt={`${project.name} website preview`} loading="lazy" />
                 <span className="project-art-category">{project.category}</span>
               </div>
               <div className="project-info">
@@ -81,7 +83,7 @@ function Portfolio() {
                 </div>
                 <ArrowUpRight size={20} />
               </div>
-            </article>
+            </a>
           ))}
         </div>
 

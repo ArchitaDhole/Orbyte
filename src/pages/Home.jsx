@@ -1,3 +1,4 @@
+
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
@@ -11,6 +12,7 @@ import {
   Layers3,
   Globe,
 } from "lucide-react";
+import BeforeAfter from "../components/BeforeAfter";
 import "./Home.css";
 
 const services = [
@@ -40,37 +42,53 @@ const projects = [
   {
     category: "Healthcare",
     name: "Modern Healthcare",
+    slug: "modern-healthcare",
     type: "Clinic Website Concept",
     color: "project-peach",
   },
   {
     category: "Hospitality",
     name: "The Golden Table",
+    slug: "golden-table",
     type: "Restaurant Website Concept",
     color: "project-gold",
   },
   {
     category: "Professional",
     name: "The Academic Profile",
+    slug: "academic-profile",
     type: "Professional Portfolio Concept",
     color: "project-blue",
   },
 ];
 
 const process = [
-  "Discovery & Consultation",
-  "Planning & Proposal",
-  "Content & Preparation",
-  "Design & Visual Direction",
-  "Development & Integration",
-  "Review & Refinement",
-  "Testing & Launch",
-  "Support & Maintenance",
+  {
+    title: "Talk",
+    text: "We learn about your business, goals, audience, preferences and requirements.",
+  },
+  {
+    title: "Plan",
+    text: "We agree the structure, features, content, timeline and project scope.",
+  },
+  {
+    title: "Design",
+    text: "We create a clear, attractive design that matches your brand.",
+  },
+  {
+    title: "Build",
+    text: "We develop the website, add the features you need and test it across devices.",
+  },
+  {
+    title: "Publish",
+    text: "We finalise the project, connect your domain, go live and hand it over.",
+  },
 ];
 
 function Home() {
   return (
     <div className="page home-page">
+      {/* HERO */}
       <section className="hero">
         <div className="hero-content">
           <motion.div
@@ -111,6 +129,7 @@ function Home() {
             <Link to="/contact" className="primary-button">
               Start Your Project <ArrowUpRight size={18} />
             </Link>
+
             <Link to="/portfolio" className="text-button">
               Explore Our Work <ArrowRight size={17} />
             </Link>
@@ -122,9 +141,15 @@ function Home() {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.45, duration: 0.5 }}
           >
-            <span><Sparkles size={16} /> Thoughtful Design</span>
-            <span><Globe size={16} /> Modern Technology</span>
-            <span><Layers3 size={16} /> Complete Solutions</span>
+            <span>
+              <Sparkles size={16} /> Thoughtful Design
+            </span>
+            <span>
+              <Globe size={16} /> Modern Technology
+            </span>
+            <span>
+              <Layers3 size={16} /> Complete Solutions
+            </span>
           </motion.div>
         </div>
 
@@ -156,6 +181,7 @@ function Home() {
         </motion.div>
       </section>
 
+      {/* INTRO */}
       <section className="intro-strip">
         <p>
           Your business deserves more than just a website.
@@ -163,12 +189,16 @@ function Home() {
         </p>
       </section>
 
+      {/* SERVICES */}
       <section className="section services-section">
         <div className="section-heading">
           <div>
             <span className="eyebrow">WHAT WE DO</span>
-            <h2>Digital solutions, <span>made meaningful.</span></h2>
+            <h2>
+              Digital solutions, <span>made meaningful.</span>
+            </h2>
           </div>
+
           <Link to="/services" className="text-button">
             View All Services <ArrowRight size={17} />
           </Link>
@@ -187,7 +217,11 @@ function Home() {
               <div className="service-icon">{service.icon}</div>
               <h3>{service.title}</h3>
               <p>{service.text}</p>
-              <Link to="/services" aria-label={`Explore ${service.title}`}>
+
+              <Link
+                to="/services"
+                aria-label={`Explore ${service.title}`}
+              >
                 <ArrowUpRight size={19} />
               </Link>
             </motion.article>
@@ -195,76 +229,188 @@ function Home() {
         </div>
       </section>
 
+      {/* BEFORE & AFTER */}
+      <section className="section redesign-section">
+        <div className="section-heading">
+          <div>
+            <span className="eyebrow">BEFORE &amp; AFTER</span>
+            <h2>
+              Same business. <span>A whole new impression.</span>
+            </h2>
+          </div>
+
+          <p className="heading-description">
+            Drag the handle to see how a redesign can change the way a website feels.
+          </p>
+        </div>
+
+        <BeforeAfter />
+
+        <p className="concept-disclaimer">
+          A demonstration concept for a fictional clinic, not a client project.
+        </p>
+
+        <div className="redesign-cta">
+          <Link to="/contact" className="primary-button">
+            Redesign My Website <ArrowUpRight size={18} />
+          </Link>
+        </div>
+      </section>
+
+      {/* WEBSITE PREVIEW SHOWCASE */}
       <section className="section work-section">
         <div className="section-heading">
           <div>
-            <span className="eyebrow">SELECTED CONCEPTS</span>
-            <h2>Ideas brought <span>to life.</span></h2>
+            <span className="eyebrow">OUR WORK</span>
+            <h2>
+              Explore our <span>website concepts.</span>
+            </h2>
           </div>
+
           <Link to="/portfolio" className="text-button">
             Explore Portfolio <ArrowRight size={17} />
           </Link>
         </div>
 
         <div className="project-grid">
-          {projects.map((project) => (
-            <Link to="/portfolio" className="project-card" key={project.name}>
+          {projects.map((project, index) => (
+            <motion.a
+              href={`/demos/${project.slug}/index.html`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="project-card"
+              key={project.name}
+              initial={{ opacity: 0, y: 25 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.12, duration: 0.5 }}
+            >
               <div className={`project-art ${project.color}`}>
-                <div className="project-art-window">
-                  <div className="project-art-bar" />
-                  <div className="project-art-lines">
-                    <span />
-                    <span />
-                    <span />
+                {/* Browser-style preview frame */}
+                <div className="preview-browser">
+                  <div className="preview-browser-bar">
+                    <div className="browser-dots">
+                      <span />
+                      <span />
+                      <span />
+                    </div>
+
+                    <div className="browser-address">
+                      {project.slug}.orbyte-preview
+                    </div>
+
+                    <Globe size={13} />
                   </div>
-                  <div className="project-art-block" />
+
+                  {/* Website screenshot */}
+                  <div className="preview-screen">
+                    <img
+                      className="project-shot"
+                      src={`/demos/previews/${project.slug}.jpg`}
+                      alt={`${project.name} website screenshot preview`}
+                      loading="lazy"
+                    />
+                  </div>
                 </div>
-                <span className="project-art-category">{project.category}</span>
+
+                {/* Category badge */}
+                <span className="project-art-category">
+                  {project.category}
+                </span>
+
+                {/* Preview callout */}
+                <div className="project-preview-label">
+                  <span>
+                    <Sparkles size={14} />
+                    WEBSITE CONCEPT
+                  </span>
+
+                  <strong>
+                    View Live Demo <ArrowUpRight size={16} />
+                  </strong>
+                </div>
               </div>
+
+              {/* Project details */}
               <div className="project-info">
                 <div>
                   <h3>{project.name}</h3>
                   <p>{project.type}</p>
                 </div>
-                <ArrowUpRight size={20} />
+
+                <div className="project-open-icon">
+                  <ArrowUpRight size={20} />
+                </div>
               </div>
-            </Link>
+            </motion.a>
           ))}
         </div>
 
         <p className="concept-disclaimer">
-          These are website concepts and demonstrations, not client projects.
+          Explore our design concepts and interactive website demonstrations.
+          These are showcase projects, not client work.
         </p>
       </section>
 
+      {/* WHY ORBYTE */}
       <section className="why-section">
         <div className="why-content">
           <span className="eyebrow">WHY WORK WITH US</span>
-          <h2>More than a website.<br /><span>A partner in your growth.</span></h2>
+
+          <h2>
+            More than a website.
+            <br />
+            <span>A partner in your growth.</span>
+          </h2>
+
           <p>
             We combine design, technology, and business understanding
             to create digital experiences that are clear, useful, and
             memorable.
           </p>
+
           <Link to="/about" className="light-button">
             Get to Know Us <ArrowRight size={17} />
           </Link>
         </div>
 
         <div className="why-points">
-          <div><span>01</span><h3>Designed around you</h3><p>Your goals guide every decision we make.</p></div>
-          <div><span>02</span><h3>Built for every screen</h3><p>Responsive experiences across modern devices.</p></div>
-          <div><span>03</span><h3>Clear communication</h3><p>A collaborative process without the confusion.</p></div>
-          <div><span>04</span><h3>Ready for what's next</h3><p>Flexible solutions that can grow with you.</p></div>
+          <div>
+            <span>01</span>
+            <h3>Designed around you</h3>
+            <p>Your goals guide every decision we make.</p>
+          </div>
+
+          <div>
+            <span>02</span>
+            <h3>Built for every screen</h3>
+            <p>Responsive experiences across modern devices.</p>
+          </div>
+
+          <div>
+            <span>03</span>
+            <h3>Clear communication</h3>
+            <p>A collaborative process without the confusion.</p>
+          </div>
+
+          <div>
+            <span>04</span>
+            <h3>Ready for what's next</h3>
+            <p>Flexible solutions that can grow with you.</p>
+          </div>
         </div>
       </section>
 
+      {/* PROCESS */}
       <section className="section process-section">
         <div className="section-heading">
           <div>
             <span className="eyebrow">OUR PROCESS</span>
-            <h2>From first idea <span>to launch.</span></h2>
+            <h2>
+              From first idea <span>to launch.</span>
+            </h2>
           </div>
+
           <p className="heading-description">
             A clear, collaborative process that keeps your project moving.
           </p>
@@ -272,18 +418,27 @@ function Home() {
 
         <div className="process-grid">
           {process.map((item, index) => (
-            <div className="process-card" key={item}>
+            <div className="process-card" key={item.title}>
               <span>0{index + 1}</span>
-              <h3>{item}</h3>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
             </div>
           ))}
         </div>
       </section>
 
+      {/* FINAL CTA */}
       <section className="bottom-cta">
         <span className="eyebrow">HAVE AN IDEA?</span>
-        <h2>Let's make it <span>happen.</span></h2>
-        <p>Tell us what you have in mind. We'll help you take it forward.</p>
+
+        <h2>
+          Let's make it <span>happen.</span>
+        </h2>
+
+        <p>
+          Tell us what you have in mind. We'll help you take it forward.
+        </p>
+
         <Link to="/contact" className="primary-button">
           Start a Conversation <ArrowUpRight size={18} />
         </Link>

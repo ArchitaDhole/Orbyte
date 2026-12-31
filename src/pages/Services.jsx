@@ -21,12 +21,20 @@ function Services() {
   return (
     <div className="page services-page">
       <section className="page-hero">
+        <div className="hero-copy">
         <span className="eyebrow">OUR SERVICES</span>
         <h1>Everything you need<br /><span>to grow online.</span></h1>
         <p>From your first website to a complete digital experience, we bring design and development together.</p>
         <Link to="/contact" className="primary-button">
           Discuss Your Project <ArrowUpRight size={18} />
         </Link>
+        </div>
+
+        <ol className="hero-index">
+          {services.map((service) => (
+            <li key={service.title}>{service.title}</li>
+          ))}
+        </ol>
       </section>
 
       <section className="section services-section">
@@ -34,7 +42,7 @@ function Services() {
           {services.map((service, index) => (
             <article className="service-card" key={service.title}>
               <div className="service-icon">{service.icon}</div>
-              <span className="service-number">SERVICE 0{index + 1}</span>
+              <span className="service-number">SERVICE {String(index + 1).padStart(2, "0")}</span>
               <h3>{service.title}</h3>
               <p>{service.text}</p>
               <Link to="/contact" aria-label={`Enquire about ${service.title}`}>

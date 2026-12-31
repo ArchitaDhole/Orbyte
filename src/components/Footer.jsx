@@ -7,7 +7,7 @@ function Footer() {
       <div className="footer-top">
         <div className="footer-brand">
           <Link to="/" className="nav-brand">
-            <span className="brand-symbol">A</span>
+            <span className="brand-symbol">O</span>
             <span className="brand-text">
               <strong>Orbyte</strong>
               <small>DESIGN · DEVELOPMENT · DIGITAL</small>
@@ -46,7 +46,7 @@ function Footer() {
           <h4>Get in Touch</h4>
           <Link to="/contact">Start a Project</Link>
 
-          <a href="mailto:hello@yourstudio.com">
+          <a href="mailto:architaacdhole@gmail.com">
             <Mail size={15} /> Email Us
           </a>
         </div>
