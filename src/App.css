@@ -2,7 +2,6 @@
 @import "./pages/About.css";
 @import "./pages/Pricing.css";
 @import "./pages/Contact.css";
-@import "./pages/Admin.css";
 
 /* ========================================
    SHARED LAYOUT
@@ -225,7 +224,7 @@ h2 span {
   gap: 17px;
 }
 
-.footer-column h4 {
+.footer-column h2 {
   margin-bottom: 8px;
   color: #e6b45b;
   font-family: "Playfair Display", serif;
@@ -313,8 +312,7 @@ h2 span {
 ======================================== */
 
 .page .page-hero,
-.home-page .hero,
-.section.admin-login-section {
+.home-page .hero {
   min-height: calc(100vh - var(--nav-h));
   min-height: calc(100svh - var(--nav-h)); /* allows for mobile browser bars */
 }
@@ -324,4 +322,23 @@ h2 span {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+}
+
+/* Headings for screen readers and search engines only */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.concept-disclaimer a {
+  color: var(--red);
+  text-decoration: underline;
+}
+
+.route-loading {
+  min-height: 100vh;
 }

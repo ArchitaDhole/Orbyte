@@ -25,7 +25,7 @@ function Pricing() {
         <div className="hero-copy">
         <span className="eyebrow">PRICING & PROPOSALS</span>
         <h1>Clear scope.<br /><span>Thoughtful pricing.</span></h1>
-        <p>Every project is different. We build a proposal around your requirements, priorities, and budget.</p>
+        <p>Affordable website development starts with a clear scope. We build a proposal around your requirements, priorities, and budget.</p>
         <Link to="/contact" className="primary-button">
           Get a Project Quote <ArrowUpRight size={18} />
         </Link>

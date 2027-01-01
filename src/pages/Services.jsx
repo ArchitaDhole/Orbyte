@@ -28,9 +28,9 @@ function Services() {
     <div className="page services-page">
       <section className="page-hero">
         <div className="hero-copy">
-        <span className="eyebrow">OUR SERVICES</span>
+        <span className="eyebrow">WEBSITE DESIGN SERVICES</span>
         <h1>Everything you need<br /><span>to grow online.</span></h1>
-        <p>From your first website to a complete digital experience, we bring design and development together.</p>
+        <p>From business website development to portfolio websites and responsive website design, we bring design and development together.</p>
         <Link to="/contact" className="primary-button">
           Discuss Your Project <ArrowUpRight size={18} />
         </Link>
@@ -48,6 +48,7 @@ function Services() {
       </section>
 
       <section className="section services-section">
+        <h2 className="visually-hidden">What we offer</h2>
         <p className="services-intro">Each service has a small demo. Click, drag and type to see what it means.</p>
 
         <div className="service-list">

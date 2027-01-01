@@ -1,39 +1,42 @@
-import { useEffect, useLayoutEffect } from "react";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { Suspense, lazy, useEffect, useLayoutEffect } from "react";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 
 import Home from "./pages/Home";
-import Services from "./pages/Services";
 import Portfolio from "./pages/Portfolio";
 import Pricing from "./pages/Pricing";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
-import Admin from "./pages/Admin";
 
+import { getSeo } from "./seo";
 import "./App.css";
 
-// Browser tab title and search description for each page
-const pageMeta = {
-  "/": ["Orbyte | Website Design & Development Agency", "Orbyte designs and builds responsive websites for businesses, professionals and startups."],
-  "/services": ["Services | Orbyte", "Website design, development, e-commerce, redesign, SEO, deployment and maintenance services."],
-  "/portfolio": ["Our Work | Orbyte", "Website concepts across healthcare, restaurants, education, real estate, e-commerce and more."],
-  "/pricing": ["Pricing | Orbyte", "How Orbyte scopes and prices website projects, with a proposal built around your needs."],
-  "/about": ["About | Orbyte", "Meet the studio: our approach to design and development, and the values behind our work."],
-  "/contact": ["Contact | Orbyte", "Tell us about your project and send a website enquiry to Orbyte."],
-  "/admin": ["Admin | Orbyte", "Private enquiry dashboard."],
-};
+// Loaded only when needed
+const Services = lazy(() => import("./pages/Services"));
+const Dashboard = lazy(() => import("./pages/Dashboard"));
 
+// Keep the title, meta tags and structured data in step with the page
 function PageMeta() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    const path = pathname.replace(/\/+$/, "") || "/";
-    const [title, description] = pageMeta[path] || pageMeta["/"];
+    const { title, tags, jsonLd } = getSeo(pathname, hash === "#dashboard");
     document.title = title;
-    document.querySelector('meta[name="description"]')?.setAttribute("content", description);
-  }, [pathname]);
+    document.head.querySelectorAll("[data-seo]").forEach((node) => node.remove());
+
+    const add = (tag, attributes, text) => {
+      const node = document.createElement(tag);
+      node.setAttribute("data-seo", "");
+      Object.entries(attributes).forEach(([key, value]) => node.setAttribute(key, value));
+      if (text) node.textContent = text;
+      document.head.appendChild(node);
+    };
+
+    tags.forEach(([tag, attributes]) => add(tag, attributes));
+    if (jsonLd) add("script", { type: "application/ld+json" }, JSON.stringify(jsonLd));
+  }, [pathname, hash]);
 
   return null;
 }
@@ -50,26 +53,49 @@ function ScrollToTop() {
   return null;
 }
 
-function App() {
+function Site() {
+  const { pathname, hash } = useLocation();
+
+  // The dashboard replaces the whole public site, including Navbar and Footer
+  if (hash === "#dashboard") {
+    return (
+      <Suspense fallback={<main />}>
+        <Dashboard />
+      </Suspense>
+    );
+  }
+
+  // Old admin address
+  if (pathname.replace(/\/+$/, "") === "/admin") {
+    return <Navigate to={{ pathname: "/", hash: "#dashboard" }} replace />;
+  }
+
   return (
-    <BrowserRouter>
-      <ScrollToTop />
-      <PageMeta />
+    <>
       <Navbar />
 
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/services" element={<Services />} />
+          <Route path="/services" element={<Suspense fallback={<div className="page route-loading" />}><Services /></Suspense>} />
           <Route path="/portfolio" element={<Portfolio />} />
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
-          <Route path="/admin" element={<Admin />} />
         </Routes>
       </main>
 
       <Footer />
+    </>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <ScrollToTop />
+      <PageMeta />
+      <Site />
     </BrowserRouter>
   );
 }

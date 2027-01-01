@@ -7,7 +7,7 @@ function Footer() {
       <div className="footer-top">
         <div className="footer-brand">
           <Link to="/" className="nav-brand">
-            <img className="brand-symbol" src="/brand/logo.png" alt="" />
+            <img className="brand-symbol" src="/brand/logo.webp" alt="" />
             <span className="brand-text">
               <strong>Orbyte</strong>
               <small>DESIGN · DEVELOPMENT · DIGITAL</small>
@@ -25,7 +25,7 @@ function Footer() {
         </div>
 
         <div className="footer-column">
-          <h4>Explore</h4>
+          <h2>Explore</h2>
           <Link to="/">Home</Link>
           <Link to="/services">Services</Link>
           <Link to="/portfolio">Our Work</Link>
@@ -34,7 +34,7 @@ function Footer() {
         </div>
 
         <div className="footer-column">
-          <h4>What We Do</h4>
+          <h2>What We Do</h2>
           <Link to="/services">Website Design</Link>
           <Link to="/services">Web Development</Link>
           <Link to="/services">E-commerce</Link>
@@ -43,7 +43,7 @@ function Footer() {
         </div>
 
         <div className="footer-column">
-          <h4>Get in Touch</h4>
+          <h2>Get in Touch</h2>
           <Link to="/contact">Start a Project</Link>
 
           <a href="mailto:architaacdhole@gmail.com">

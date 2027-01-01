@@ -93,8 +93,8 @@ function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.5 }}
           >
-            From stunning websites to powerful digital solutions,
-            we help businesses build a meaningful online presence.
+            Orbyte offers website design services and business website
+            development, helping you build a meaningful online presence.
           </motion.p>
 
           <motion.div
@@ -141,7 +141,10 @@ function Home() {
 
           <div className="hero-image-frame">
             <img
-              src="/morpankhbg.png"
+              src="/morpankhbg.webp"
+              width="1024"
+              height="1536"
+              fetchPriority="high"
               alt="Detailed peacock feather in emerald, turquoise, sapphire and gold"
             />
           </div>
@@ -290,7 +293,8 @@ function Home() {
 
         <p className="concept-disclaimer">
           Explore our design concepts and interactive website demonstrations.
-          These are showcase projects, not client work.
+          These are showcase projects, not client work.{" "}
+          <Link to="/portfolio">See our client projects</Link>.
         </p>
       </section>
 
@@ -326,7 +330,7 @@ function Home() {
           <div>
             <span>02</span>
             <h3>Built for every screen</h3>
-            <p>Responsive experiences across modern devices.</p>
+            <p>Responsive website design for phones, tablets and desktops.</p>
           </div>
 
           <div>

@@ -5,6 +5,7 @@ import "./Portfolio.css";
 
 const categories = [
   "All",
+  "Client Projects",
   "Professional",
   "Healthcare",
   "Restaurants",
@@ -17,6 +18,20 @@ const categories = [
   "Creative",
 ];
 
+// Real work for real clients
+const clientProjects = [
+  {
+    name: "Vedansh Kitchen",
+    category: "Food & Dairy Products",
+    url: "https://vedansh-kitchen.vercel.app/",
+    image: "/projects/vedansh-kitchen.jpg",
+    description:
+      "A Marathi and English website for Vedansh Kitchen in Ghatkopar, Mumbai, presenting their cow kharvas, kharvas milk and tup (ghee) with prices, photos and videos, and WhatsApp and phone enquiry links.",
+    services: ["Website Design", "Website Development", "Responsive Design"],
+  },
+];
+
+// Concept projects: demonstrations, not client work
 const projects = [
   { name: "The Academic Profile", slug: "academic-profile", type: "Professor Portfolio", category: "Professional", color: "project-blue" },
   { name: "Modern Healthcare", slug: "modern-healthcare", type: "Clinic Website", category: "Healthcare", color: "project-peach" },
@@ -40,6 +55,8 @@ const projects = [
 function Portfolio() {
   const [activeCategory, setActiveCategory] = useState("All");
 
+  const showClients = activeCategory === "All" || activeCategory === "Client Projects";
+
   const filteredProjects =
     activeCategory === "All"
       ? projects
@@ -50,8 +67,8 @@ function Portfolio() {
       <section className="page-hero">
         <div className="hero-copy">
         <span className="eyebrow">OUR WORK</span>
-        <h1>Ideas, concepts &<br /><span>digital possibilities.</span></h1>
-        <p>Explore website concepts across industries and discover what your own digital presence could look like.</p>
+        <h1>Client work, concepts &<br /><span>digital possibilities.</span></h1>
+        <p>See our client work and website concepts across industries, and discover what your own digital presence could look like.</p>
         </div>
 
         <div className="hero-wall" aria-hidden="true">
@@ -76,30 +93,70 @@ function Portfolio() {
           ))}
         </div>
 
-        <div className="project-grid">
-          {filteredProjects.map((project) => (
-            <a className="project-card" key={project.name} href={`/demos/${project.slug}/index.html`}>
-              <div className={`project-art ${project.color}`}>
-                <img className="project-shot" src={`/demos/previews/${project.slug}.jpg`} alt={`${project.name} website preview`} loading="lazy" />
-                <span className="project-art-category">{project.category}</span>
-              </div>
-              <div className="project-info">
-                <div>
+        {showClients && (
+          <div className="portfolio-group">
+            <h2>Client <span>Projects</span></h2>
+            <p className="portfolio-group-intro">Live websites we designed and developed for clients.</p>
+
+            {clientProjects.map((project) => (
+              <article className="client-card" key={project.name}>
+                <img
+                  src={project.image}
+                  alt={`${project.name} website home page, showing bottles of kharvas milk beside a Marathi headline`}
+                  width="1200"
+                  height="800"
+                  loading="lazy"
+                />
+                <div className="client-info">
+                  <span className="client-badge">Client Project</span>
                   <h3>{project.name}</h3>
-                  <p>{project.type} Concept</p>
+                  <p className="client-category">{project.category}</p>
+                  <p>{project.description}</p>
+                  <ul aria-label="Services provided">
+                    {project.services.map((service) => (
+                      <li key={service}>{service}</li>
+                    ))}
+                  </ul>
+                  <a className="primary-button" href={project.url} target="_blank" rel="noopener noreferrer">
+                    Visit Live Website <ArrowUpRight size={18} aria-hidden="true" />
+                  </a>
                 </div>
-                <ArrowUpRight size={20} />
-              </div>
-            </a>
-          ))}
-        </div>
+              </article>
+            ))}
+          </div>
+        )}
+
+        {filteredProjects.length > 0 && activeCategory !== "Client Projects" && (
+          <div className="portfolio-group">
+            <h2>Concept <span>Projects</span></h2>
+            <p className="portfolio-group-intro">Demonstration websites that show what we can build.</p>
+
+            <div className="project-grid">
+              {filteredProjects.map((project) => (
+                <a className="project-card" key={project.name} href={`/demos/${project.slug}/index.html`}>
+                  <div className={`project-art ${project.color}`}>
+                    <img className="project-shot" src={`/demos/previews/${project.slug}.jpg`} alt={`${project.name} website preview`} loading="lazy" />
+                    <span className="project-art-category">{project.category}</span>
+                  </div>
+                  <div className="project-info">
+                    <div>
+                      <h3>{project.name}</h3>
+                      <p>{project.type} Concept</p>
+                    </div>
+                    <ArrowUpRight size={20} />
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
 
         <div className="portfolio-note">
           <strong>Concepts & Demonstrations</strong>
           <p>
-            These projects are sample concepts created to demonstrate our design
-            and development capabilities. They are not represented as completed
-            client projects.
+            Concept Projects are sample websites created to demonstrate our design
+            and development capabilities. They are not completed client work.
+            Only the work listed under Client Projects was made for a client.
           </p>
         </div>
       </section>
