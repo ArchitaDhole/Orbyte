@@ -53,7 +53,7 @@ function Footer() {
       </div>
 
       <div className="footer-bottom">
-        <span>© {new Date().getFullYear()} Orbyte. All rights reserved.</span>
+        <span suppressHydrationWarning>© {new Date().getFullYear()} Orbyte. All rights reserved.</span>
         <span>Designed with purpose. Built with precision.</span>
       </div>
     </footer>

@@ -85,6 +85,11 @@
   gap: 18px;
 }
 
+fieldset.form-grid {
+  min-width: 0;
+  border: 0;
+}
+
 .form-full {
   grid-column: 1 / -1;
 }

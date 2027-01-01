@@ -17,6 +17,14 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      if (location.hash === "#dashboard" || location.pathname.indexOf("/admin") === 0) {
+        document.getElementById("root").textContent = ""
+      }
+    </script>
+    <noscript>
+      <style>[style*="opacity:0"] { opacity: 1 !important; transform: none !important; }</style>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

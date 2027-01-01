@@ -24,6 +24,7 @@ for (const [name, title] of Object.entries(samples)) {
 
   const html = readFileSync(`${out}/index.html`, "utf8")
     .replace(/<title>.*<\/title>/, `<title>${title} | Concept demo by Orbyte</title>`)
+    .replace(/<meta charset[^>]*>/i, (tag) => `${tag}\n    <meta name="robots" content="noindex, follow" />`)
     .replace("</body>", `${bar}\n  </body>`);
   writeFileSync(`${out}/index.html`, html);
 }

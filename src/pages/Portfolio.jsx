@@ -102,6 +102,8 @@ function Portfolio() {
               <article className="client-card" key={project.name}>
                 <img
                   src={project.image}
+                  srcSet={`${project.image.replace(".jpg", "-720.webp")} 720w, ${project.image} 1200w`}
+                  sizes="(max-width: 900px) 90vw, 700px"
                   alt={`${project.name} website home page, showing bottles of kharvas milk beside a Marathi headline`}
                   width="1200"
                   height="800"
@@ -135,7 +137,7 @@ function Portfolio() {
               {filteredProjects.map((project) => (
                 <a className="project-card" key={project.name} href={`/demos/${project.slug}/index.html`}>
                   <div className={`project-art ${project.color}`}>
-                    <img className="project-shot" src={`/demos/previews/${project.slug}.jpg`} alt={`${project.name} website preview`} loading="lazy" />
+                    <img className="project-shot" src={`/demos/previews/${project.slug}.jpg`} srcSet={`/demos/previews/${project.slug}-720.webp 720w, /demos/previews/${project.slug}.jpg 1440w`} sizes="(max-width: 650px) 90vw, (max-width: 1100px) 45vw, 400px" decoding="async" alt={`${project.name} website preview`} loading="lazy" />
                     <span className="project-art-category">{project.category}</span>
                   </div>
                   <div className="project-info">

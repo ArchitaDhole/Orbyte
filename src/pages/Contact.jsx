@@ -1,7 +1,6 @@
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Mail, MessageCircle, CheckCircle2 } from "lucide-react";
-import { supabase } from "../lib/supabase";
 
 const projectTypes = [
   "Website Design",
@@ -24,7 +23,11 @@ const budgets = [
   "Not sure yet",
 ];
 
+const noSubscription = () => () => {};
+
 function Contact() {
+  // False in the prerendered HTML, true once React is running
+  const ready = useSyncExternalStore(noSubscription, () => true, () => false);
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -67,7 +70,8 @@ function Contact() {
 
     setLoading(true);
 
-    const { error } = await supabase.from("enquiries").insert([
+    const { error } = await import("../lib/supabase")
+      .then(({ supabase }) => supabase.from("enquiries").insert([
       {
         name: form.name.trim(),
         email: form.email.trim(),
@@ -76,7 +80,8 @@ function Contact() {
         budget: form.budget,
         message: form.message.trim(),
       },
-    ]);
+    ]))
+      .catch((failure) => ({ error: failure }));
 
     setLoading(false);
 
@@ -170,7 +175,7 @@ function Contact() {
             <p>Fill in the details below to get started.</p>
           </div>
 
-          <div className="form-grid">
+          <fieldset className="form-grid" disabled={!ready}>
             <label>
               Your Name *
               <input
@@ -258,7 +263,13 @@ function Contact() {
                 maxLength={5000}
               />
             </label>
-          </div>
+          </fieldset>
+
+          <noscript>
+            <p className="form-privacy">
+              This form needs JavaScript. You can email architaacdhole@gmail.com instead.
+            </p>
+          </noscript>
 
           {status.message && (
             <div className={`form-status ${status.type}`}>
@@ -270,7 +281,7 @@ function Contact() {
           <button
             type="submit"
             className="primary-button form-submit"
-            disabled={loading}
+            disabled={!ready || loading}
           >
             {loading ? "Sending Enquiry..." : "Send Project Enquiry"}
             {!loading && <ArrowUpRight size={18} />}

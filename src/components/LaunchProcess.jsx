@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { m, useInView, useReducedMotion } from "framer-motion";
 import { ClipboardList, Code2, Lightbulb, Palette, Rocket } from "lucide-react";
 import "./LaunchProcess.css";
 
@@ -52,38 +52,38 @@ function LaunchProcess() {
     <div className="launch" ref={ref}>
       <div className="launch-track" aria-hidden="true">
         <div className="launch-line">
-          <motion.i
+          <m.i
             initial={{ scaleX: 0 }}
             animate={{ scaleX: play ? 1 : 0 }}
             transition={travel}
           />
-          <motion.span
+          <m.span
             className="launch-rocket"
             initial={{ left: "0%" }}
             animate={{ left: play ? "100%" : "0%" }}
             transition={travel}
           >
             <Rocket size={26} />
-          </motion.span>
+          </m.span>
         </div>
 
         {steps.map(({ title, icon: Icon }, index) => (
           <div className="launch-stop" key={title}>
-            <motion.div
+            <m.div
               className="launch-node"
               initial={{ scale: 0.6, opacity: 0.35 }}
               animate={play ? { scale: 1, opacity: 1 } : {}}
               transition={timing(index * STEP, 0.35)}
             >
               <Icon size={20} />
-            </motion.div>
+            </m.div>
           </div>
         ))}
       </div>
 
       <div className="process-grid">
         {steps.map((item, index) => (
-          <motion.div
+          <m.div
             className="process-card-wrap"
             key={item.title}
             initial={{ opacity: 0, y: 30 }}
@@ -91,7 +91,7 @@ function LaunchProcess() {
             transition={timing(index * STEP)}
           >
             <div className="process-card">
-              <motion.i
+              <m.i
                 className="process-progress"
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: play ? 1 : 0 }}
@@ -101,7 +101,7 @@ function LaunchProcess() {
               <h3>{item.title}</h3>
               <p>{item.text}</p>
             </div>
-          </motion.div>
+          </m.div>
         ))}
       </div>
     </div>

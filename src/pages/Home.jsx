@@ -1,6 +1,6 @@
 
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -68,41 +68,22 @@ function Home() {
       {/* HERO */}
       <section className="hero">
         <div className="hero-content">
-          <motion.div
-            className="eyebrow"
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
+          <div className="eyebrow enter" style={{ animationDelay: "0s" }}>
             <span className="eyebrow-line" />
             YOUR DIGITAL PARTNER
-          </motion.div>
+          </div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 25 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1, duration: 0.6 }}
-          >
+          <h1 className="enter" style={{ animationDelay: "0.1s" }}>
             We turn ideas into
             <span> digital experiences.</span>
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            className="hero-description"
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 0.5 }}
-          >
+          <p className="hero-description enter" style={{ animationDelay: "0.2s" }}>
             Orbyte offers website design services and business website
             development, helping you build a meaningful online presence.
-          </motion.p>
+          </p>
 
-          <motion.div
-            className="hero-actions"
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.5 }}
-          >
+          <div className="hero-actions enter" style={{ animationDelay: "0.3s" }}>
             <Link to="/contact" className="primary-button">
               Start Your Project <ArrowUpRight size={18} />
             </Link>
@@ -110,14 +91,9 @@ function Home() {
             <Link to="/portfolio" className="text-button">
               Explore Our Work <ArrowRight size={17} />
             </Link>
-          </motion.div>
+          </div>
 
-          <motion.div
-            className="hero-trust"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.45, duration: 0.5 }}
-          >
+          <div className="hero-trust enter enter-fade" style={{ animationDelay: "0.45s" }}>
             <span>
               <Sparkles size={16} /> Thoughtful Design
             </span>
@@ -127,21 +103,18 @@ function Home() {
             <span>
               <Layers3 size={16} /> Complete Solutions
             </span>
-          </motion.div>
+          </div>
         </div>
 
-        <motion.div
-          className="hero-visual"
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7, delay: 0.15 }}
-        >
+        <div className="hero-visual enter enter-zoom" style={{ animationDelay: "0.15s" }}>
           <div className="hero-orbit orbit-one" aria-hidden="true" />
           <div className="hero-orbit orbit-two" aria-hidden="true" />
 
           <div className="hero-image-frame">
             <img
               src="/morpankhbg.webp"
+              srcSet="/morpankhbg-640.webp 640w, /morpankhbg.webp 1024w"
+              sizes="(max-width: 900px) 90vw, 540px"
               width="1024"
               height="1536"
               fetchPriority="high"
@@ -158,7 +131,7 @@ function Home() {
             <span className="floating-dot" />
             Built around your vision
           </div>
-        </motion.div>
+        </div>
       </section>
 
       {/* INTRO */}
@@ -186,7 +159,7 @@ function Home() {
 
         <div className="service-grid">
           {services.map((service, index) => (
-            <motion.article
+            <m.article
               className="service-card"
               key={service.title}
               initial={{ opacity: 0, y: 20 }}
@@ -197,7 +170,7 @@ function Home() {
               <div className="service-icon">{service.icon}</div>
               <h3>{service.title}</h3>
               <p>{service.text}</p>
-            </motion.article>
+            </m.article>
           ))}
         </div>
       </section>
@@ -219,7 +192,7 @@ function Home() {
 
         <div className="project-grid">
           {projects.map((project, index) => (
-            <motion.a
+            <m.a
               href={`/demos/${project.slug}/index.html`}
               target="_blank"
               rel="noopener noreferrer"
@@ -252,6 +225,9 @@ function Home() {
                     <img
                       className="project-shot"
                       src={`/demos/previews/${project.slug}.jpg`}
+                      srcSet={`/demos/previews/${project.slug}-720.webp 720w, /demos/previews/${project.slug}.jpg 1440w`}
+                      sizes="(max-width: 900px) 90vw, 400px"
+                      decoding="async"
                       alt={`${project.name} website screenshot preview`}
                       loading="lazy"
                     />
@@ -287,7 +263,7 @@ function Home() {
                   <ArrowUpRight size={20} />
                 </div>
               </div>
-            </motion.a>
+            </m.a>
           ))}
         </div>
 
